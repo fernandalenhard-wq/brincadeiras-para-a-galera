@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <mask id="m">
+      <path d="M7 5.5L7 26.5L27 16Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M14.2 21.6C10.4 18.9 9 17.2 9 15.1C9 13.4 10.3 12.2 11.8 12.2C12.9 12.2 13.7 12.8 14.2 13.6C14.7 12.8 15.5 12.2 16.6 12.2C18.1 12.2 19.4 13.4 19.4 15.1C19.4 17.2 18 18.9 14.2 21.6Z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="32" height="32" fill="#F5793B" mask="url(#m)"/>
+</svg>
