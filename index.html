@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brincadeiras para a galera</title>
+<meta name="claude:search" content="Site de brincadeiras para jogar em grupo, presencialmente, com o celular como ajudante. Tem Palavra Proibida (estilo Taboo, cartas amarelas com palavras proibidas), Desenho & Mímica (desenhar ou imitar para o time adivinhar, como Pictionary e mímica) e Stop (adedonha, sorteio de letra). Troca entre português e inglês com bandeiras e tem um modo criança com regras e palavras mais fáceis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dosis:wght@400;500&family=Encode+Sans+Condensed:wght@400;600&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--panel:#F2EFE4;--ink:#5C5852;--soft:#8E8A82;--title:#267F53;
+--yel:#FCCA59;--yel2:#f0b733;--blue:#267F53;--blue2:#F5793B;--sky:#99B7F5;--pink:#F296BD;--red:#F5793B;--line:#E7E3D9;--strong:#FCCA59;--onstrong:#5C5852}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;}
+h1,h2,h3,.lil{color:var(--title);font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:800}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 32px}
+.view{display:none}.view.on{display:block}
+.top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:4;display:flex;justify-content:center;margin:0 0 18px}
+.brand{font-family:"Lilita One",Impact,sans-serif;font-size:20px}
+
+/* home */
+.hero{padding:18px 0 8px}
+.hero h1{font-size:clamp(36px,9vw,52px)}
+.hero p{margin:10px 0 0;font-size:17px;color:var(--soft);max-width:34em}
+.games{display:grid;gap:14px;margin-top:22px}
+.game{display:grid;grid-template-columns:clamp(110px,30vw,150px) minmax(0,1fr);gap:clamp(22px,6vw,36px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;text-decoration:none;}
+.game:active{transform:translateY(2px)}
+.game h2{font-size:28px}
+.game p{margin:4px 0 0;color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-top:18px}
+.game{background:var(--gbg,var(--panel));border-color:transparent}
+.game h2{color:var(--gt,var(--title))}
+.game p{color:var(--ink)}
+.game .go{background:var(--gb,var(--blue))!important;color:var(--gbt,#fff)!important;border-color:transparent!important}
+.game .meta small{color:var(--ink)}
+.gimg{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.sheet{display:block;width:100%;height:auto;transform:rotate(-3deg);filter:drop-shadow(2px 3px 0 rgba(92,88,82,.25))}
+.game .card.mini:has(.sheet){background:none;border:0;box-shadow:none;padding:0}
+.shark{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.shark .sway{transform-origin:50px 96px;animation:sway 1.6s ease-in-out infinite}
+.shark .jaw{transform-origin:66px 54px;animation:chomp .4s ease-in-out infinite alternate}
+.shark .wave{animation:wave 1.6s linear infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg) translateX(-3px)}50%{transform:rotate(7deg) translateX(3px)}}
+@keyframes chomp{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes wave{to{transform:translateX(15px)}}
+.meta{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:600px){.foot{flex-wrap:nowrap}.meta{flex-direction:column;gap:8px}}
+@media(max-width:600px){.hero{text-align:center}.hero p{margin-inline:auto}}
+.mi{display:grid;gap:2px;justify-items:start}.mi small{font-size:13px;font-weight:700;color:var(--soft)}
+.meta span{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 6px;font-weight:800;font-size:15px}
+.meta svg{width:22px;height:22px}
+.game .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:110px;margin-left:auto;background:var(--blue);color:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px;font-family:"Lilita One",Impact,sans-serif;font-size:22px;}
+.mini{transform:rotate(-6deg)}
+.note{margin-top:22px;color:var(--soft);font-size:14px}
+
+/* card */
+.card{background:var(--yel);border:1px solid var(--line);border-radius:26px;padding:16px 16px 18px;position:relative;}
+.card .head{display:flex;align-items:center;gap:8px}
+.thumb{width:54px;height:54px;flex:none}
+.word{flex:1;background:var(--sky);color:#5C5852;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;
+font-family:"Lilita One",Impact,sans-serif;font-size:clamp(26px,8vw,38px);text-transform:uppercase;letter-spacing:.5px;overflow-wrap:anywhere;line-height:1.05}
+.forb{display:flex;gap:8px;margin-top:12px}
+.forb .thumb{align-self:flex-start}
+.forb ol{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:8px}
+.forb li{background:#fff;color:#5C5852;border:1px solid var(--line);border-radius:12px;padding:7px 10px;text-align:center;
+font-family:"Lilita One",Impact,sans-serif;font-size:clamp(19px,5.6vw,25px);text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere}
+.card.blur .word,.card.blur li{color:transparent;text-shadow:0 0 14px rgba(92,88,82,.5)}
+.card.blur .word{text-shadow:0 0 14px rgba(92,88,82,.5)}
+.card.flash{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
+
+/* scoreboard */
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:12px}
+.team{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 10px;text-align:center;opacity:.65}
+.team.act{opacity:1;background:var(--yel);border-color:var(--yel);color:#5C5852}
+.team .n{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .p{font-family:"Lilita One",Impact,sans-serif;font-size:34px;line-height:1}
+.clock{display:grid;place-items:center;background:var(--strong);color:var(--onstrong);border-radius:16px;padding:4px 14px;min-width:84px}
+.clock .t{font-family:"Lilita One",Impact,sans-serif;font-size:34px;line-height:1}
+.clock.hurry{background:var(--red);color:#fff}
+.bar{height:10px;border-radius:6px;background:rgba(92,88,82,.15);overflow:hidden;margin:-4px 0 14px}
+.bar i{display:block;height:100%;background:var(--strong);width:100%;transition:width .25s linear}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.big{min-height:76px;border:1px solid var(--line);border-radius:18px;font-family:"Lilita One",Impact,sans-serif;font-size:26px;font-weight:400;
+display:flex;align-items:center;justify-content:center;gap:8px;color:#fff}
+.big:active{transform:translateY(2px)}
+.ok{background:var(--blue)}.bad{background:var(--red);color:#fff}
+.big small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:13px;opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center}
+.ghost{background:var(--panel);border:1px solid var(--line)}
+.prim{background:var(--strong);color:var(--onstrong);font-size:20px;min-height:60px;width:100%;border-radius:16px;font-family:"Lilita One",Impact,sans-serif;font-weight:400}
+
+/* setup / ready / end */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:18px}
+.box h2{font-size:30px;margin-bottom:6px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg);border:1px solid var(--line);min-width:64px}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.rules{margin:6px 0 0;padding-left:20px}.rules li{margin:6px 0}
+.big-t{font-size:clamp(34px,10vw,48px);text-align:center}
+.center{text-align:center}
+.hint{color:var(--soft);text-align:center;margin:10px 0 0}
+.log{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.log li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--bg);font-weight:700}
+.tag{font-size:13px;border-radius:8px;padding:2px 8px;color:#fff;white-space:nowrap}
+.tag.ok{background:var(--blue)}.tag.bad{background:var(--red);color:#fff}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;text-align:center}
+.sum div{background:var(--bg);border-radius:14px;padding:10px}
+.sum b{display:block;font-family:"Lilita One",Impact,sans-serif;font-size:36px;font-weight:400;line-height:1}
+.win{font-size:20px;text-align:center;margin:10px 0 0;font-weight:800}
+.paused{position:fixed;inset:0;background:rgba(92,88,82,.94);color:#fff;display:none;place-items:center;z-index:5;text-align:center;padding:20px}
+.paused.on{display:grid}
+.paused h2{font-size:44px;margin-bottom:16px;color:var(--yel)}
+/* stop */
+.cats button{min-width:0}
+.cats button[aria-pressed=true]::before{content:"✓ "}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.letter-card{text-align:center;padding:14px 16px 18px}
+.rd{margin:0;font-weight:800;color:#5C5852}
+.letter{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(120px,42vw,200px);line-height:1;color:#fff;background:var(--blue);border:1px solid var(--line);border-radius:28px;
+width:min(100%,280px);margin:8px auto 0;padding:20px 0 26px;}
+.letter.spin{background:var(--blue2)}
+.clockline{margin:10px 0 0;font-family:"Lilita One",Impact,sans-serif;font-size:30px;color:#5C5852;min-height:1em}
+.clockline.hurry{color:var(--red)}
+.colist{margin:8px 0 0;padding-left:24px;columns:2;column-gap:20px;font-weight:700}
+.colist li{break-inside:avoid;margin:3px 0}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin-top:8px}
+.abc span{display:grid;place-items:center;height:36px;border-radius:8px;background:var(--bg);font-weight:800;opacity:.45}
+.abc span.used{background:var(--strong);color:var(--onstrong);opacity:1}
+.abc span.cur{background:var(--blue);color:#fff;opacity:1}
+.abc span.off{opacity:.15;text-decoration:line-through}
+/* desenha aí */
+.cat{display:inline-block;margin:10px auto 0;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:#fff;font-family:"Lilita One",Impact,sans-serif;font-size:22px}
+.sketch{text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tags .cat{margin-top:10px}
+.cat.how{background:#fff;color:#5C5852}
+.sketch.act .paper{background-image:none;background:#F2EFE4}
+.paper{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;min-height:150px;display:grid;place-items:center;padding:16px;
+background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:100% 28px}
+.dw{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(34px,11vw,56px);color:#5C5852;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
+.sketch.hid .dw{color:transparent;text-shadow:0 0 18px rgba(92,88,82,.45)}
+.peek{margin-top:12px;color:#5C5852;background:#fff}
+.acts.three{grid-template-columns:1fr 1fr}
+.acts.three .none{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--panel);color:var(--ink)}
+/* cartões da página inicial */
+:root{--page:#FCF5DF;--w:2px;--w2:clamp(4px,1.2vw,6px);--green:#267F53}
+.games{gap:clamp(34px,7vw,52px);margin-top:clamp(64px,14vw,120px)}
+.gc{--s:clamp(108px,31vw,170px);position:relative;display:block;color:var(--ink);text-decoration:none;padding:clamp(30px,7vw,46px) 0 52px}
+.gc::before{content:"";position:absolute;left:-2%;right:-2%;top:0;bottom:calc(52px + var(--s)/2);border:var(--w) solid var(--c);border-radius:999px;pointer-events:none}
+.gc h2{position:relative;text-align:center;color:var(--c);font:400 clamp(32px,9vw,52px)/1.1 Dosis,"Lilita One",sans-serif;margin:0 0 clamp(26px,6vw,40px);letter-spacing:-.5px}
+.gb{position:relative;margin:0 9% 0 7%}
+.gi{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 0 var(--w2) var(--page);display:grid;place-items:center;z-index:2}
+.gi svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.gi svg path{stroke-width:3.7}
+/* microanimações no hover */
+.gi .ix{transform-origin:50px 50px;transition:transform .6s cubic-bezier(.5,-.3,.3,1.4)}
+.gi .sq{stroke-dasharray:1 1.1}.gi .bl{stroke-dasharray:1 1}
+.gi .bd{transform-origin:50px 74.5px;transform-box:view-box}
+@media(hover:hover){
+ .gc:hover .ix{transform:rotate(180deg)}
+ .gc:hover .sq{animation:redraw 1.5s linear}
+ .gc:hover .bl{animation:bangline 1.1s ease-out}
+ .gc:hover .bd{animation:bangdot 1.1s ease-out}
+}
+.gc:focus-visible .ix{transform:rotate(180deg)}
+.gc:focus-visible .sq{animation:redraw 1.5s linear}
+.gc:focus-visible .bl{animation:bangline 1.1s ease-out}
+.gc:focus-visible .bd{animation:bangdot 1.1s ease-out}
+@keyframes redraw{0%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.5,0,1,1)}30%{stroke-dashoffset:-1.05;animation-timing-function:step-end}30.1%{stroke-dashoffset:1.05;animation-timing-function:cubic-bezier(.2,.4,.4,1)}100%{stroke-dashoffset:0}}
+@keyframes bangline{0%{stroke-dashoffset:0;opacity:1}15%{opacity:0;stroke-dashoffset:0}16%{opacity:1;stroke-dashoffset:1}60%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes bangdot{0%{opacity:1;transform:scale(1)}15%{opacity:0;transform:scale(1)}16%,62%{opacity:0;transform:scale(0)}80%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+.gx{position:relative;z-index:1;margin-left:calc(var(--s)*.55);min-height:var(--s);box-sizing:border-box;background:#fff;border-radius:18px;padding:10px clamp(40px,9vw,56px) 10px calc(var(--s)*.55);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.5vw,22px);font-family:"Encode Sans Condensed",Nunito,sans-serif}
+.gx p{margin:0;font-size:clamp(13px,3.6vw,17px);line-height:1.28;color:var(--ink)}
+.chip{align-self:flex-start;border:var(--w) solid var(--c);border-radius:999px;padding:2px 10px;font-size:14px;color:var(--ink);background:#fff}
+.gp{--pw:clamp(108px,28vw,136px);position:absolute;right:calc(var(--pw)*-.46);bottom:calc(var(--pw)*-.42);width:var(--pw);aspect-ratio:1;z-index:3}
+.gp svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--c);stroke:var(--page);stroke-linejoin:round;overflow:visible}
+.gp svg path{stroke-width:calc(var(--w2)*2);vector-effect:non-scaling-stroke;paint-order:stroke}
+.gp b{position:absolute;left:41%;top:50%;transform:translate(-50%,-50%);color:#fff;font:600 clamp(16px,4.4vw,20px) "Encode Sans Condensed",sans-serif}
+.gp{transition:transform .6s cubic-bezier(.33,1.25,.6,1)}
+@media(hover:hover){.gc:hover .gp{transform:scale(1.09)}}
+.gc:focus-visible .gp{transform:scale(1.09)}
+.gc:active .gp{transform:scale(1.02)}
+.gc:focus-visible{outline:3px solid var(--c);outline-offset:6px;border-radius:40px}
+/* título do site */
+.hero{text-align:center;padding:8px 0 4px}
+.hero h1{font:400 clamp(44px,12vw,72px)/1.05 Dosis,sans-serif;color:var(--green);letter-spacing:-.5px;animation:hue 15s ease-in-out infinite}
+@keyframes hue{0%,100%{color:#267F53}20%{color:#F5793B}40%{color:#99B7F5}60%{color:#F296BD}80%{color:#FCCA59}}
+.hero p{font:400 clamp(16px,4.2vw,19px)/1.35 "Encode Sans Condensed",sans-serif;color:var(--ink);max-width:30em;margin:22px auto 0}
+.hero .dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.hero .dots i{width:12px;height:12px;border-radius:50%}
+.gtitle{font:400 clamp(38px,10vw,56px)/1.1 Dosis,sans-serif!important}
+#np-setup{--blue:#F5793B;--title:#F5793B}#st-setup{--blue:#F296BD;--title:#F296BD}#dz-setup{--blue:#99B7F5;--title:#99B7F5}
+#v-np .gtitle{color:#F5793B}#v-dz .gtitle{color:#99B7F5}#v-stop .gtitle{color:#F296BD}
+/* idioma e modo: casinha + dois sliders */
+.tools{--it:56px;display:flex;align-items:center;gap:14px;max-width:100%;background:var(--page);border-radius:999px;padding:4px 10px}
+.tools .home{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;color:var(--ink);text-decoration:none}
+.tools .home svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sw{position:relative;display:flex;padding:4px;border:var(--w) solid var(--yel);border-radius:999px}
+.sw::before{content:"";position:absolute;left:4px;top:4px;width:var(--it);height:var(--it);border-radius:50%;background:var(--yel);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.sw[data-on="1"]::before{transform:translateX(var(--it))}
+.sw button{position:relative;z-index:1;display:grid;place-items:center;width:var(--it);height:var(--it);padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);font:600 15px "Encode Sans Condensed",Nunito,sans-serif;cursor:pointer;transition:color .2s}
+.sw button[aria-pressed=false]{color:var(--soft)}
+.sw button[data-lang][aria-pressed=false] .flag{opacity:.5;filter:grayscale(.6)}
+.tools a:focus-visible,.sw button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+@media(max-width:380px){.tools{--it:48px;gap:8px;padding:4px 6px}.sw button{font-size:13px}.tools .home{width:40px}}
+.gtitle{font-size:clamp(30px,8vw,42px);text-align:center;margin:0 0 16px}
+@media(min-width:900px){
+ .top{position:fixed;left:max(20px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);margin:0}
+ .tools{flex-direction:column;gap:22px;background:transparent;padding:0}
+ .sw{flex-direction:column}
+ .sw[data-on="1"]::before{transform:translateY(var(--it))}
+}
+.flag{width:26px;height:18px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(92,88,82,.25)}
+.kids .card:not(.mini){background-color:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:hue 15s ease-in-out infinite!important}
+ .gi .ix{transition:transform .6s cubic-bezier(.5,-.3,.3,1.4)!important}
+ .gc:hover .sq,.gc:focus-visible .sq{animation:redraw 1.5s linear!important}
+ .gc:hover .bl,.gc:focus-visible .bl{animation:bangline 1.1s ease-out!important}
+ .gc:hover .bd,.gc:focus-visible .bd{animation:bangdot 1.1s ease-out!important}
+ .gp{transition:transform .6s cubic-bezier(.33,1.25,.6,1)!important}}
+.sig{text-align:center;font:400 12px/1.4 "Encode Sans Condensed",sans-serif;color:var(--soft);opacity:.75;letter-spacing:.3px;padding:28px 16px calc(14px + env(safe-area-inset-bottom))}
+.hero .hw{display:inline-block;white-space:nowrap}
+.hero .hw span{display:inline-block;transform-origin:50% 85%;transition:transform .45s cubic-bezier(.33,1.4,.6,1)}
+@media(hover:hover){
+ .hero .hw span:hover{transform:scale(1.3);transition-duration:.3s}
+ .hero .hw span:has(+ span:hover),.hero .hw span:hover + span{transform:scale(1.12)}
+}
+@media(prefers-reduced-motion:reduce){.hero .hw span{transition:transform .45s cubic-bezier(.33,1.4,.6,1)!important}}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="up" viewBox="0 0 48 48">
+   <path d="M9 21h8v20H9z" fill="#fff" stroke="#8E8A82" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M17 21l6-12c1.5-3 6-2.5 6 1.5V18h9c3 0 4.6 2.6 4 5.2l-2.6 13C38.8 38.8 37 40 35 40H17z" fill="#fff" stroke="#8E8A82" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M30 24h9M30 30h8M30 35h6" stroke="#8E8A82" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M5 8l3 3M42 6l-3 4M24 3v4" stroke="#8E8A82" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 48 48"><use href="#up" transform="translate(0 48) scale(1 -1)"/></symbol>
+  <symbol id="br" viewBox="0 0 30 21">
+   <rect width="30" height="21" fill="#169b3e"/><path d="M15 2.5L27 10.5 15 18.5 3 10.5z" fill="#ffd400"/><circle cx="15" cy="10.5" r="4.6" fill="#1b3f9c"/>
+   <path d="M10.6 9.6c3-.9 6.4-.5 8.9 1.2" stroke="#fff" stroke-width="1" fill="none"/>
+  </symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" fill="currentColor"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="#ffc928" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6l3.5 3.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="us" viewBox="0 0 30 21">
+   <rect width="30" height="21" fill="#fff"/>
+   <path d="M0 0h30v1.6H0zM0 3.2h30v1.6H0zM0 6.5h30v1.6H0zM0 9.7h30v1.6H0zM0 12.9h30v1.6H0zM0 16.2h30v1.6H0zM0 19.4h30V21H0z" fill="#c8102e"/>
+   <rect width="13" height="11.3" fill="#1b3f9c"/>
+   <g fill="#fff"><circle cx="2.5" cy="2.2" r=".7"/><circle cx="6.5" cy="2.2" r=".7"/><circle cx="10.5" cy="2.2" r=".7"/><circle cx="4.5" cy="5.6" r=".7"/><circle cx="8.5" cy="5.6" r=".7"/><circle cx="2.5" cy="9" r=".7"/><circle cx="6.5" cy="9" r=".7"/><circle cx="10.5" cy="9" r=".7"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<!-- Início -->
+<main id="v-home" class="view wrap">
+ <div class="top"><div class="tools"></div></div>
+ <section class="hero">
+  <h1 data-t="site"></h1>
+  <p data-t="lead"></p>
+ </section>
+ <div class="games" id="games"></div>
+</main>
+
+<!-- Palavra Proibida -->
+<main id="v-np" class="view wrap">
+ <div class="top"><div class="tools"></div></div>
+ <h1 class="gtitle" data-t="np"></h1>
+
+ <section id="np-setup" class="np">
+  <div class="box">
+   <h2 data-t="new_game"></h2>
+   <label for="t0" data-t="team1"></label><input type="text" id="t0" maxlength="20">
+   <label for="t1" data-t="team2"></label><input type="text" id="t1" maxlength="20">
+   <label data-t="turn_time"></label>
+   <div class="chips" id="dur"></div>
+   <label data-t="win_at"></label>
+   <div class="chips" id="goal"></div>
+   <div style="margin-top:20px"><button class="prim" id="startGame" data-t="start"></button></div>
+  </div>
+  <div class="box">
+   <details open>
+    <summary data-t="how"></summary>
+    <ul class="rules" data-h="np_rules"></ul>
+   </details>
+  </div>
+ </section>
+
+ <section id="np-ready" class="np">
+  <div class="score" id="sc1"></div>
+  <div class="box center">
+   <p class="hint" style="margin:0 0 6px" data-t="up_next"></p>
+   <h2 class="big-t" id="readyTeam"></h2>
+   <p class="hint" data-t="np_tip"></p>
+   <div style="margin-top:20px"><button class="prim" id="go" data-t="np_go"></button></div>
+  </div>
+  <div class="row"><button class="ghost" id="swap" data-t="swap"></button><button class="ghost" id="reset1" data-t="new_game"></button></div>
+ </section>
+
+ <section id="np-play" class="np">
+  <div class="score" id="sc2"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="card" id="card">
+   <div class="head"><svg class="thumb"><use href="#up"/></svg><div class="word" id="word"></div></div>
+   <div class="forb"><svg class="thumb"><use href="#down"/></svg><ol id="forb"></ol></div>
+  </div>
+  <div class="acts">
+   <button class="big ok" id="hit"><span><span data-t="np_hit"></span><small data-t="hit_s"></small></span></button>
+   <button class="big bad" id="foul"><span><span data-t="np_foul"></span><small data-t="np_foul_s"></small></span></button>
+  </div>
+  <div class="row"><button class="ghost" id="pause" data-t="pause"></button><button class="ghost" id="stop" data-t="skip"></button></div>
+ </section>
+
+ <section id="np-end" class="np">
+  <div class="score" id="sc3"></div>
+  <div class="box">
+   <h2 class="center" id="eTitle"></h2>
+   <p class="hint" id="eSub"></p>
+   <p class="win" id="winMsg"></p>
+   <ul class="log" id="elog"></ul>
+  </div>
+  <button class="prim" id="next"></button>
+  <div class="row"><button class="ghost" id="eUndo" data-t="undo"></button><button class="ghost" id="reset2" data-t="new_game"></button></div>
+ </section>
+
+ <div class="paused" id="pausedBox"><div><h2 data-t="paused"></h2><button class="prim" id="resume" style="max-width:280px" data-t="resume"></button></div></div>
+</main>
+
+<!-- Stop -->
+<main id="v-stop" class="view wrap">
+ <div class="top"><div class="tools"></div></div>
+ <h1 class="gtitle" data-t="st"></h1>
+
+ <section id="st-setup" class="st">
+  <div class="box">
+   <h2 data-t="st_cols"></h2>
+   <p class="hint" style="text-align:left;margin:0" data-t="st_cols_tip"></p>
+   <div class="chips cats" id="cats" style="margin-top:14px"></div>
+   <div class="row" style="justify-content:flex-start">
+    <button class="ghost" id="suggest" data-t="st_suggest"></button>
+    <button class="ghost" id="classic" data-t="st_classic"></button>
+   </div>
+   <label for="newCat" data-t="st_new"></label>
+   <form id="catForm" style="display:flex;gap:8px"><input type="text" id="newCat" maxlength="28" data-p="st_ph"><button class="ghost" type="submit" data-t="st_add"></button></form>
+   <label data-t="st_time"></label>
+   <div class="chips" id="stTime"></div>
+   <label class="chk" id="hardRow"><input type="checkbox" id="hard"> <span id="hardLbl"></span></label>
+   <p class="hint" style="text-align:left" id="easyLbl"></p>
+   <div style="margin-top:20px"><button class="prim" id="stStart"></button></div>
+  </div>
+  <div class="box">
+   <details open>
+    <summary data-t="how"></summary>
+    <ul class="rules" data-h="st_rules"></ul>
+   </details>
+  </div>
+ </section>
+
+ <section id="st-play" class="st">
+  <div class="card letter-card">
+   <p class="rd" id="stRound"></p>
+   <div class="letter" id="letter" aria-live="polite">?</div>
+   <p class="clockline" id="stClock"></p>
+  </div>
+  <div class="acts">
+   <button class="big ok" id="draw"><span id="drawLbl"></span></button>
+   <button class="big bad" id="stopBtn"><span>Stop!</span></button>
+  </div>
+  <div class="box" style="margin-top:22px">
+   <h3 style="font-size:22px" data-t="st_columns"></h3>
+   <ol class="colist" id="colist"></ol>
+   <h3 style="font-size:22px;margin-top:16px" data-t="st_used"></h3>
+   <div class="abc" id="abc"></div>
+  </div>
+  <div class="row"><button class="ghost" id="stEdit" data-t="st_edit"></button><button class="ghost" id="stReset" data-t="new_game"></button></div>
+ </section>
+</main>
+
+<!-- Desenha aí -->
+<main id="v-dz" class="view wrap">
+ <div class="top"><div class="tools"></div></div>
+ <h1 class="gtitle" data-t="dz"></h1>
+
+ <section id="dz-setup" class="dz">
+  <div class="box">
+   <h2 data-t="new_game"></h2>
+   <label for="d0" data-t="team1"></label><input type="text" id="d0" maxlength="20">
+   <label for="d1" data-t="team2"></label><input type="text" id="d1" maxlength="20">
+   <label data-t="dz_time"></label>
+   <div class="chips" id="dzDur"></div>
+   <label data-t="win_at"></label>
+   <div class="chips" id="dzGoal"></div>
+   <label data-t="dz_how"></label>
+   <div class="chips" id="dzHow"></div>
+   <label class="chk"><input type="checkbox" id="dzAll" checked> <span data-t="dz_allrounds"></span></label>
+   <div style="margin-top:20px"><button class="prim" id="dzStart" data-t="start"></button></div>
+  </div>
+  <div class="box">
+   <details open>
+    <summary data-t="how"></summary>
+    <ul class="rules" data-h="dz_rules"></ul>
+   </details>
+  </div>
+ </section>
+
+ <section id="dz-ready" class="dz">
+  <div class="score" id="dzSc1"></div>
+  <div class="box center">
+   <p class="hint" style="margin:0 0 6px" id="dzWho"></p>
+   <h2 class="big-t" id="dzTeam"></h2>
+   <div class="tags"><span class="cat how" id="dzModeR"></span><span class="cat" id="dzCatR"></span></div>
+   <p class="hint" id="dzTip"></p>
+   <div style="margin-top:20px"><button class="prim" id="dzGo" data-t="dz_go"></button></div>
+  </div>
+  <div class="row"><button class="ghost" id="dzSwap" data-t="swap"></button><button class="ghost" id="dzReset1" data-t="new_game"></button></div>
+ </section>
+
+ <section id="dz-play" class="dz">
+  <div class="score" id="dzSc2"></div>
+  <div class="bar"><i id="dzBar"></i></div>
+  <div class="card sketch" id="dzCard">
+   <div class="tags"><span class="cat how" id="dzMode"></span><span class="cat" id="dzCat"></span></div>
+   <div class="paper"><div class="dw" id="dzWord"></div></div>
+   <button class="ghost peek" id="dzHide"></button>
+  </div>
+  <div class="acts" id="dzActs"></div>
+  <div class="row"><button class="ghost" id="dzPause" data-t="pause"></button></div>
+ </section>
+
+ <section id="dz-end" class="dz">
+  <div class="score" id="dzSc3"></div>
+  <div class="box center">
+   <h2 id="dzETitle"></h2>
+   <p class="hint" id="dzESub"></p>
+   <p class="hint" style="margin-top:14px" data-t="dz_was"></p>
+   <p class="lil" id="dzEWord" style="font-size:36px;margin:4px 0 0"></p>
+   <p class="win" id="dzWin"></p>
+  </div>
+  <button class="prim" id="dzNext"></button>
+  <div class="row"><button class="ghost" id="dzUndo" data-t="undo"></button><button class="ghost" id="dzReset2" data-t="new_game"></button></div>
+ </section>
+
+ <div class="paused" id="dzPaused"><div><h2 data-t="paused"></h2><button class="prim" id="dzResume" style="max-width:280px" data-t="resume"></button></div></div>
+</main>
+<footer class="sig" data-t="sign">Desenvolvido por Fernanda Lenhard</footer>
+
+<script src="words.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const W=window.W;
+let lang=store.get('lang','pt'), kids=store.get('kids',false);
+if(lang!=='pt'&&lang!=='en')lang='pt';
+const mode=()=>kids?'k':'n';
+
+/* ---------- textos ---------- */
+const STR={
+pt:{
+ hello:'Olá, galera',site:'Jogos para a galera',
+ lead:'Para jogar junto, na mesma sala. O celular cuida das cartas, do tempo e do placar.',
+ lead_k:'Modo criança ligado: regras mais simples e palavras fáceis, para brincar com os pequenos.',
+ back:'← Início',home:'Início',sign:'Desenvolvido por Fernanda Lenhard',play:'Jogar',lang:'Idioma',normal:'Adulto',kids:'Criança',mode:'Modo de jogo',
+ np:'Palavra proibida',dz:'Desenho & mímica',st:'Stop',
+ np_desc:'Faça seu time adivinhar a palavra sem usar as cinco palavras proibidas. Dois times, com tempo.',
+ np_desc_k:'Faça seu time adivinhar a palavra sem dizer as três palavras proibidas. Vale mímica!',
+ players:n=>n+' ou mais jogadores',img_np:'Duas pessoas conversando ao lado de uma carta com uma estrela e palavras riscadas',img_dz:'Um menino desenhando uma girafa e um mímico de boina',img_st:'Menino batendo a mão na mesa sobre uma folha de Stop',sheet_alt:'Folha de caderno destacada com as colunas do Stop',sheet_h:['Letra','Nome','Animal','Pts'],sheet_r:['Maria','Macaco'],sheet_r2:['Bruno','Baleia'],sheet_r3:['Carla'],shark_alt:'Boneco palito fazendo mímica de tubarão',lbl_players:'Jogadores',lbl_mats:'Materiais',mat_phone:'celular',mat_paper:'papel',mat_pen:'caneta',
+ dz_desc:'Um desenha ou faz mímica e o time adivinha. O site sorteia o jeito, a categoria e a palavra.',
+ dz_desc_k:'Um desenha ou imita, o time adivinha. Palavras fáceis e vale fazer sons para ajudar.',
+ st_desc:'Sorteie a letra e preencham as colunas antes de alguém gritar Stop. O site não repete letra.',
+ st_desc_k:'Menos colunas, só letras fáceis e um ponto por palavra certa.',
+ np_sample:['Vulcão',['lava','erupção']],dz_sample:['Ação',['pescar']],
+ new_game:'Nova partida',team1:'Nome do time 1',team2:'Nome do time 2',t0:'Time Azul',t1:'Time Amarelo',
+ turn_time:'Tempo de cada vez',win_at:'Ganha quem chegar a',start:'Começar',how:'Como funciona',
+ no_limit:'Sem limite',pts:n=>n+' pontos',up_next:'Agora é a vez do',swap:'Trocar a vez',
+ paused:'Pausado',resume:'Continuar',pause:'Pausar',undo:'Desfazer',time_up:'Acabou o tempo!',
+ nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para o '+n,won:n=>n+' venceu a partida!',again:'Jogar de novo',
+ next:n=>'Próxima: vez do '+n,got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
+ np_tip:'Escolham o passador e entreguem o celular a ele. Alguém do outro time fica de olho nas infrações.',
+ np_tip_k:'Escolham quem vai dar as dicas. Um adulto pode ajudar a ler a carta.',
+ np_go:'Valendo! Mostrar carta',np_hit:'Acertou',np_foul:'Infração',np_foul_s:'+1 para o outro time e passa a vez',np_foul_t:'Infração!',
+ np_none:'Nenhuma carta nesta vez.',tag_hit:'acertou',tag_foul:'infração',
+ np_rules:`<li><b>Objetivo:</b> fazer seu time adivinhar a palavra dentro do tempo, sem dizer as dicas óbvias.</li>
+<li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe um passador, que segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
+<li><b>Não vale:</b> falar a palavra principal, as cinco palavras proibidas ou termos muito parecidos, fazer mímica, gestos ou sons, nem usar outro idioma. Também não dá para pular carta.</li>
+<li><b>Pontuação:</b> cada vez vale no máximo 1 ponto. Acertou, toque em <b>Acertou</b>: o time ganha o ponto e a vez passa para o outro time, mesmo que ainda tenha tempo. Escorregou e falou o que não podia, toque em <b>Infração</b>: o ponto vai para o outro time e a vez também passa.</li>
+<li>Se o tempo acabar sem acerto, ninguém pontua e a vez passa para o outro time.</li>`,
+ np_rules_k:`<li><b>Objetivo:</b> fazer seu time adivinhar a palavra da carta.</li>
+<li><b>Dinâmica:</b> dois times. Na sua vez, uma pessoa do time segura o celular e dá as dicas. Um adulto pode ajudar a ler a carta.</li>
+<li><b>Não vale:</b> falar a palavra da carta nem as três palavras proibidas. No modo criança vale fazer mímica, gestos e sons!</li>
+<li><b>Pontuação:</b> acertou, toque em <b>Acertou</b>: 1 ponto e a vez passa. Falou uma palavra proibida, toque em <b>Infração</b>: o ponto vai para o outro time.</li>
+<li>Se o tempo acabar, ninguém pontua e a vez passa para o outro time.</li>`,
+ dz_time:'Tempo de cada vez',dz_how:'Como passar a palavra',how_mix:'Sorteado',how_draw:'Só desenho',how_act:'Só mímica',m_draw:'Desenhe',m_act:'Faça mímica',dz_allrounds:'Rodadas em que todos jogam',dz_special:'Rodada especial',dz_all:'Todos jogam',
+ dz_tip:'Escolham quem vai jogar e entreguem o celular a essa pessoa. Só ela pode ver a palavra.',
+ dz_tip_all:'Cada time escolhe uma pessoa. As duas olham a palavra juntas e jogam ao mesmo tempo.',
+ dz_go:'Ver a palavra e começar',dz_hide:'Esconder palavra',dz_show:'Mostrar palavra',dz_first:'acertou primeiro',
+ dz_none:'Ninguém acertou',dz_hit:'Acertou',dz_miss:'Não deu',dz_miss_s:'passa a vez sem ponto',dz_was:'A palavra era',
+ dz_rules:`<li><b>Você vai precisar de:</b> papel e caneta para cada time, para as vezes de desenho.</li>
+<li><b>Na sua vez:</b> o time escolhe quem vai jogar. O site sorteia se é <b>desenho</b> ou <b>mímica</b> e a categoria. Só quem vai jogar olha a palavra.</li>
+<li><b>Desenho:</b> nada de letras, números, falar ou gestos. Pode desenhar setas e riscos para ajudar.</li>
+<li><b>Mímica:</b> só com o corpo. Nada de falar, fazer sons, apontar para objetos da sala ou soletrar com os dedos.</li>
+<li><b>Acertou dentro do tempo:</b> 1 ponto, e a vez passa para o outro time. Se o tempo acabar, ninguém pontua.</li>
+<li><b>Todos jogam:</b> de vez em quando sai essa rodada. Uma pessoa de cada time vê a mesma palavra e as duas jogam ao mesmo tempo. O ponto vai para o time que acertar primeiro.</li>`,
+ dz_rules_k:`<li><b>Você vai precisar de:</b> papel e lápis de cor ou caneta para cada time.</li>
+<li><b>Na sua vez:</b> o time escolhe quem vai jogar. O site sorteia se é desenho ou mímica. As palavras são fáceis: objetos, bichos, comidas, ações e natureza. Um adulto pode ler a palavra baixinho para quem ainda não lê.</li>
+<li><b>Desenho e mímica:</b> não pode escrever letras nem falar a palavra. No modo criança vale fazer sons para ajudar, como miau ou vrum.</li>
+<li><b>Acertou:</b> 1 ponto, e a vez passa para o outro time. Se o tempo acabar, ninguém pontua.</li>
+<li><b>Todos jogam:</b> às vezes os dois times jogam a mesma palavra ao mesmo tempo. Quem acertar primeiro ganha o ponto.</li>`,
+ st_cols:'Escolham as colunas',
+ st_cols_tip:'Toque para marcar ou desmarcar. Cada um copia as colunas marcadas no topo da folha, mais uma para a letra e outra para os pontos.',
+ st_suggest:'Sugerir outras colunas',st_classic:'Voltar às clássicas',st_new:'Criar uma coluna',st_ph:'Ex.: Coisa que tem na geladeira',st_add:'Adicionar',
+ st_time:'Tempo por rodada',st_none:'Sem tempo',st_hard:l=>'Incluir letras difíceis ('+l+')',st_easy:l=>'No modo criança só saem letras fáceis: '+l+'.',
+ st_start:n=>'Começar com '+n+(n===1?' coluna':' colunas'),st_draw:'Sortear letra',st_out:'Acabaram as letras',
+ st_columns:'Colunas',st_used:'Letras que já saíram',st_edit:'Mudar colunas',st_round:n=>'Rodada '+n,
+ st_first:'Prontos? Sorteiem a primeira letra',st_timeup:'Tempo! Canetas pra baixo',st_stopped:'Stop! Canetas pra baixo',
+ st_rules:`<li><b>Monte as colunas:</b> cada jogador anota as categorias no topo da folha, com uma coluna para a letra da rodada e outra para os pontos.</li>
+<li><b>Sorteie a letra:</b> toque em <b>Sortear letra</b>. Uma letra que já saiu não volta até a partida acabar.</li>
+<li><b>Preencha rápido:</b> todos escrevem uma palavra começando com a letra em cada coluna.</li>
+<li><b>Pare tudo:</b> quem completar todas as colunas grita "Stop!" e todos largam a caneta. Se tiver tempo marcado, o celular também avisa quando acabar.</li>
+<li><b>Pontos (o jeito mais comum):</b> 10 para resposta que só você escreveu, 5 para resposta repetida, 0 para coluna em branco ou errada.</li>`,
+ st_rules_k:`<li><b>Monte as colunas:</b> no modo criança são só 4 colunas para começar. Um adulto pode ajudar a escrever.</li>
+<li><b>Sorteie a letra:</b> toque em <b>Sortear letra</b>. Só saem letras fáceis e elas não se repetem.</li>
+<li><b>Preencha:</b> todos escrevem uma palavra começando com a letra em cada coluna.</li>
+<li><b>Stop!:</b> quem terminar primeiro grita "Stop!" e todos param de escrever.</li>
+<li><b>Pontos:</b> 1 ponto para cada palavra certa, mesmo que alguém tenha escrito igual.</li>`
+},
+en:{
+ hello:'Hey, crew',site:'Games for the gang',
+ lead:'Play together, in the same room. The phone handles the cards, the timer and the score.',
+ lead_k:'Kids mode is on: simpler rules and easy words, for playing with little ones.',
+ back:'← Home',home:'Home',sign:'Made by Fernanda Lenhard',play:'Play',lang:'Language',normal:'Adult',kids:'Kids',mode:'Game mode',
+ np:"Can't say it",dz:'Draw or act',st:'Stop',
+ np_desc:'Get your team to guess the word without saying the five forbidden words. Two teams, against the clock.',
+ np_desc_k:'Get your team to guess the word without saying the three forbidden words. Acting it out is allowed!',
+ players:n=>n+' or more players',img_np:'Two people talking next to a card with a star and crossed-out words',img_dz:'A boy drawing a giraffe and a mime in a beret',img_st:'A boy slapping the table over a Stop sheet',sheet_alt:'Torn notebook page with the Stop columns',sheet_h:['Letter','Name','Animal','Pts'],sheet_r:['Mary','Mouse'],sheet_r2:['Ben','Bear'],sheet_r3:['Carl'],shark_alt:'Stick figure acting out a shark',lbl_players:'Players',lbl_mats:'Materials',mat_phone:'phone',mat_paper:'paper',mat_pen:'pen',
+ dz_desc:'One person draws or acts it out and the team guesses. The site picks how, the category and the word.',
+ dz_desc_k:'One person draws or acts, the team guesses. Easy words, and sound effects are allowed.',
+ st_desc:'Draw a letter and fill in the columns before someone shouts Stop. Letters never repeat.',
+ st_desc_k:'Fewer columns, only easy letters and one point per right word.',
+ np_sample:['Volcano',['lava','erupt']],dz_sample:['Action',['fish']],
+ new_game:'New game',team1:'Team 1 name',team2:'Team 2 name',t0:'Blue Team',t1:'Yellow Team',
+ turn_time:'Time per turn',win_at:'First to reach',start:'Start',how:'How to play',
+ no_limit:'No limit',pts:n=>n+' points',up_next:'Up next',swap:'Switch turn',
+ paused:'Paused',resume:'Resume',pause:'Pause',undo:'Undo',time_up:"Time's up!",
+ nobody:'Nobody scored this turn.',plus1:n=>'+1 for '+n,won:n=>n+' wins the game!',again:'Play again',
+ next:n=>'Next: '+n,got:'Got it!',hit_s:'+1 and pass the turn',skip:'Pass without a point',
+ np_tip:'Pick the clue giver and hand them the phone. Someone from the other team watches for slips.',
+ np_tip_k:'Pick who gives the clues. A grown-up can help read the card.',
+ np_go:'Go! Show the card',np_hit:'Got it',np_foul:'Slip',np_foul_s:'+1 to the other team and pass',np_foul_t:'Slip!',
+ np_none:'No card this turn.',tag_hit:'got it',tag_foul:'slip',
+ np_rules:`<li><b>Goal:</b> get your team to guess the word before time runs out, without using the obvious clues.</li>
+<li><b>Setup:</b> two teams. Each turn, the team picks a clue giver who holds the phone. Someone from the other team watches for slips.</li>
+<li><b>You can't:</b> say the main word, the five forbidden words or anything too close to them, act it out, gesture, make sounds, or switch languages. No skipping cards.</li>
+<li><b>Scoring:</b> each turn is worth at most 1 point. Guessed it? Tap <b>Got it</b>: your team scores and the turn passes to the other team, even with time left. Said something forbidden? Tap <b>Slip</b>: the point goes to the other team and the turn passes too.</li>
+<li>If time runs out with no guess, nobody scores and the turn passes.</li>`,
+ np_rules_k:`<li><b>Goal:</b> get your team to guess the word on the card.</li>
+<li><b>Setup:</b> two teams. On your turn, one person holds the phone and gives clues. A grown-up can help read the card.</li>
+<li><b>You can't:</b> say the word on the card or the three forbidden words. In kids mode, acting it out, gestures and sounds are allowed!</li>
+<li><b>Scoring:</b> guessed it? Tap <b>Got it</b>: 1 point and the turn passes. Said a forbidden word? Tap <b>Slip</b>: the point goes to the other team.</li>
+<li>If time runs out, nobody scores and the turn passes.</li>`,
+ dz_time:'Time per turn',dz_how:'How to show the word',how_mix:'Random',how_draw:'Drawing only',how_act:'Acting only',m_draw:'Draw it',m_act:'Act it out',dz_allrounds:'All-play rounds',dz_special:'Special round',dz_all:'All play',
+ dz_tip:'Pick who plays and hand them the phone. Only they can see the word.',
+ dz_tip_all:'Each team picks a player. Both look at the word together and play at the same time.',
+ dz_go:'See the word and start',dz_hide:'Hide word',dz_show:'Show word',dz_first:'got it first',
+ dz_none:'Nobody got it',dz_hit:'Got it',dz_miss:'Missed',dz_miss_s:'pass without a point',dz_was:'The word was',
+ dz_rules:`<li><b>You need:</b> paper and a pen for each team, for the drawing turns.</li>
+<li><b>On your turn:</b> the team picks a player. The site picks <b>draw</b> or <b>act</b> and a category. Only the player sees the word.</li>
+<li><b>Drawing:</b> no letters, no numbers, no talking and no gestures. Arrows and marks are fine.</li>
+<li><b>Acting:</b> body only. No talking, no sounds, no pointing at things in the room and no spelling with your fingers.</li>
+<li><b>Guessed in time:</b> 1 point, and the turn passes to the other team. If time runs out, nobody scores.</li>
+<li><b>All play:</b> now and then this round comes up. One player from each team sees the same word and both play at once. The first team to guess gets the point.</li>`,
+ dz_rules_k:`<li><b>You need:</b> paper and crayons or a pen for each team.</li>
+<li><b>On your turn:</b> the team picks a player. The site picks draw or act. The words are easy: objects, animals, food, actions and nature. A grown-up can whisper the word to kids who can't read yet.</li>
+<li><b>Drawing and acting:</b> no writing letters and no saying the word. In kids mode, sounds like meow or vroom are allowed to help.</li>
+<li><b>Guessed it:</b> 1 point, and the turn passes to the other team. If time runs out, nobody scores.</li>
+<li><b>All play:</b> sometimes both teams play the same word at once. The first to guess gets the point.</li>`,
+ st_cols:'Pick the columns',
+ st_cols_tip:'Tap to select or unselect. Everyone writes the selected columns across the top of their sheet, plus one for the letter and one for points.',
+ st_suggest:'Suggest other columns',st_classic:'Back to the classics',st_new:'Add a column',st_ph:'E.g. Something in the fridge',st_add:'Add',
+ st_time:'Time per round',st_none:'No timer',st_hard:l=>'Include hard letters ('+l+')',st_easy:l=>'In kids mode only easy letters come up: '+l+'.',
+ st_start:n=>'Start with '+n+(n===1?' column':' columns'),st_draw:'Draw a letter',st_out:'Out of letters',
+ st_columns:'Columns',st_used:'Letters used',st_edit:'Change columns',st_round:n=>'Round '+n,
+ st_first:'Ready? Draw the first letter',st_timeup:'Time! Pens down',st_stopped:'Stop! Pens down',
+ st_rules:`<li><b>Set up the columns:</b> everyone writes the categories across the top of their sheet, with a column for the round's letter and one for points.</li>
+<li><b>Draw a letter:</b> tap <b>Draw a letter</b>. A letter that came up won't come back until the game ends.</li>
+<li><b>Fill in fast:</b> everyone writes a word starting with that letter in each column.</li>
+<li><b>Stop!:</b> whoever fills every column first shouts "Stop!" and everyone puts their pen down. With a timer set, the phone also signals when time is up.</li>
+<li><b>Points (the usual way):</b> 10 for an answer only you wrote, 5 for a repeated answer, 0 for a blank or wrong one.</li>`,
+ st_rules_k:`<li><b>Set up the columns:</b> kids mode starts with just 4 columns. A grown-up can help with writing.</li>
+<li><b>Draw a letter:</b> tap <b>Draw a letter</b>. Only easy letters come up, and they don't repeat.</li>
+<li><b>Fill in:</b> everyone writes a word starting with the letter in each column.</li>
+<li><b>Stop!:</b> whoever finishes first shouts "Stop!" and everyone stops writing.</li>
+<li><b>Points:</b> 1 point for each right word, even if someone else wrote the same one.</li>`
+}};
+const t=(k,...a)=>{const d=STR[lang];let v=kids&&d[k+'_k']!=null?d[k+'_k']:d[k];if(v==null)v=STR.pt[k]??k;return typeof v==='function'?v(...a):v};
+const fmtDur=d=>d<60?d+' s':Math.floor(d/60)+(d%60?':'+String(d%60).padStart(2,'0'):'')+' min';
+const fmt=n=>{n=Math.ceil(n);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const pick=(a,n)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const DEF_NAMES=[[STR.pt.t0,STR.pt.t1],[STR.en.t0,STR.en.t1]];
+const fixNames=n=>n.map((x,i)=>DEF_NAMES.some(d=>d[i]===x)?t('t'+i):x);
+
+/* ---------- botões de idioma e modo ---------- */
+function toolsHTML(){
+ return `<a class="home" href="#inicio" aria-label="${esc(t('home'))}" title="${esc(t('home'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H15v-5.5H9V20H4z"/></svg></a>
+ <div class="sw" role="group" aria-label="Idioma / Language" data-on="${lang==='en'?1:0}">
+  <button type="button" data-lang="pt" aria-pressed="${lang==='pt'}" aria-label="Português" title="Português"><svg class="flag"><use href="#br"/></svg></button>
+  <button type="button" data-lang="en" aria-pressed="${lang==='en'}" aria-label="English" title="English"><svg class="flag"><use href="#us"/></svg></button>
+ </div>
+ <div class="sw" role="group" data-on="${kids?1:0}">
+  <button type="button" data-kids="0" aria-pressed="${!kids}">${esc(t('normal'))}</button>
+  <button type="button" data-kids="1" aria-pressed="${kids}">${esc(t('kids'))}</button>
+ </div>`;
+}
+/* atualiza o menu sem recriar, para o slider deslizar */
+function syncTools(e){
+ if(!e.querySelector('.sw')){e.innerHTML=toolsHTML();return}
+ const h=e.querySelector('.home');h.setAttribute('aria-label',t('home'));h.title=t('home');
+ const [a,b]=e.querySelectorAll('.sw');a.dataset.on=lang==='en'?1:0;b.dataset.on=kids?1:0;
+ e.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===lang));
+ e.querySelectorAll('[data-kids]').forEach(x=>{const k=x.dataset.kids==='1';x.setAttribute('aria-pressed',k===kids);x.textContent=t(k?'kids':'normal')});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.tools button');if(!b)return;
+ if(b.dataset.lang){if(lang===b.dataset.lang)return;lang=b.dataset.lang;store.set('lang',lang)}
+ else{const k=b.dataset.kids==='1';if(kids===k)return;kids=k;store.set('kids',kids)}
+ refreshAll();
+});
+
+/* ---------- Início ---------- */
+const GAMES=[{id:'nao-pode',k:'np',c:'#F5793B',icon:'x',th:['#99B7F5','#267F53','#267F53','#fff'],img:'palavra-proibida',n:4,mats:[]},{id:'desenha-ai',k:'dz',c:'#99B7F5',icon:'squiggle',th:['#FCCA59','#99B7F5','#99B7F5','#5C5852'],img:'desenho-mimica',anim:true,n:4,mats:['paper','pen']},{id:'stop',k:'st',c:'#F296BD',icon:'bang',th:['#F5793B','#FCCA59','#FCCA59','#5C5852'],img:'stop',sheet:true,letter:'M',n:2,mats:['paper','pen']}];
+const metaHTML=g=>{const pl=t('players',g.n),mt=g.mats.map(m=>t('mat_'+m)).join(', ');
+ return `<div class="meta"><div class="mi"><small>${esc(t('lbl_players'))}</small><span title="${esc(pl)}" aria-label="${esc(pl)}"><svg aria-hidden="true"><use href="#i-person"/></svg>${g.n}+</span></div>${g.mats.length?`<div class="mi"><small>${esc(t('lbl_mats'))}</small><span title="${esc(mt)}" aria-label="${esc(mt)}">${g.mats.map(m=>`<svg aria-hidden="true"><use href="#i-${m}"/></svg>`).join('')}</span></div>`:''}</div>`};
+const ICONS={
+ x:'<g class="ix"><path d="M32 32L68 68M68 32L32 68"/></g>',
+ bang:'<path class="bl" pathLength="1" d="M50 24V58"/><path class="bd" d="M50 74V75"/>',
+ squiggle:'<path class="sq" pathLength="1" d="M22 62C28 40 40 30 44 40S34 70 46 66 58 34 64 42 56 70 68 64 80 44 80 44"/>'
+};
+function renderHome(){
+ $('#games').innerHTML=GAMES.map(g=>`<a class="gc" href="#${g.id}" style="--c:${g.c}">
+  <h2>${esc(t(g.k))}</h2>
+  <div class="gb">
+   <span class="gi" aria-hidden="true"><svg viewBox="0 0 100 100">${ICONS[g.icon]}</svg></span>
+   <div class="gx"><p>${esc(t(g.k+'_desc'))}</p><span class="chip" title="${esc(t('players',g.n))}">${esc(t('lbl_players'))} ${g.n}+</span></div>
+   <span class="gp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31.90 16.10L73.47 39.55Q92.00 50.00 73.47 60.45L31.90 83.90Q14.00 94.00 14.00 73.45L14.00 26.55Q14.00 6.00 31.90 16.10Z"/></svg><b>${esc(t('play'))}</b></span>
+  </div>
+ </a>`).join('');
+}
+
+/* ---------- sons, tela acesa ---------- */
+let ac=null,lock=null;
+function beep(f,d,type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function buzz(){beep(180,.7,'sawtooth');try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}
+async function keepAwake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+function release(){try{lock&&lock.release();lock=null}catch(e){}}
+
+/* baralho embaralhado por jogo, idioma e modo, sem repetir até acabar */
+function drawFrom(key,n){
+ let d=store.get(key,null);
+ if(!d||!Array.isArray(d.o)||d.o.length!==n||d.p>=n)d={o:pick([...Array(n).keys()],n),p:0};
+ const i=d.o[d.p++];store.set(key,d);return i;
+}
+function unDraw(key){const d=store.get(key,null);if(d&&d.p>0){d.p--;store.set(key,d)}}
+
+/* ---------- Palavra Proibida ---------- */
+const npDeck=()=>W.np[lang][mode()];
+const DURS=[45,60,90,120],GOALS=[0,15,30,50];
+const npDef=()=>({phase:'setup',names:[t('t0'),t('t1')],pts:[0,0],turn:0,dur:60,goal:0,card:null,left:60,log:[],winner:null});
+let S=Object.assign(npDef(),store.get('np-state',{}));
+if(!S.card||!S.card.w)S.card=null;
+S.log=(S.log||[]).filter(l=>l&&l.c&&l.c.w);
+if(S.phase==='play')S.paused=true;
+const save=()=>store.set('np-state',S);
+function npChips(){
+ $('#dur').innerHTML=DURS.map(d=>`<button type="button" data-d="${d}" aria-pressed="${S.dur===d}">${fmtDur(d)}</button>`).join('');
+ $('#goal').innerHTML=GOALS.map(g=>`<button type="button" data-g="${g}" aria-pressed="${S.goal===g}">${g?esc(t('pts',g)):esc(t('no_limit'))}</button>`).join('');
+ $('#t0').value=S.names[0];$('#t1').value=S.names[1];
+}
+$('#dur').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.dur=+b.dataset.d;npChips();save()};
+$('#goal').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;npChips();save()};
+function teams(st,active,clock){
+ const tm=i=>`<div class="team ${active(i)?'act':''}"><div class="n">${esc(st.names[i])}</div><div class="p">${st.pts[i]}</div></div>`;
+ return tm(0)+clock+tm(1);
+}
+const npScore=()=>teams(S,i=>S.turn===i,`<div class="clock ${S.phase==='play'&&S.left<=10?'hurry':''}"><div class="t">${S.phase==='play'?fmt(S.left):'vs'}</div></div>`);
+function npCard(){
+ const c=S.card;if(!c)return;
+ $('#word').textContent=c.w;
+ $('#forb').innerHTML=c.f.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+function npDraw(){const d=npDeck(),i=drawFrom('np-deck-'+lang+mode(),d.length);return{w:d[i][0],f:d[i][1],k:'np-deck-'+lang+mode()}}
+function render(){
+ document.querySelectorAll('.np').forEach(s=>s.style.display='none');
+ $('#np-'+S.phase).style.display='block';
+ ['#sc1','#sc2','#sc3'].forEach(s=>$(s).innerHTML=npScore());
+ if(S.phase==='setup')npChips();
+ if(S.phase==='ready')$('#readyTeam').textContent=S.names[S.turn];
+ if(S.phase==='play'){npCard();$('#bar').style.width=(S.left/S.dur*100)+'%'}
+ $('#pausedBox').classList.toggle('on',S.phase==='play'&&!!S.paused);
+ $('#card').classList.toggle('blur',S.phase==='play'&&!!S.paused);
+ if(S.phase==='end'){
+  const L=S.log[S.log.length-1];
+  $('#eTitle').textContent=!L?t('time_up'):L.t==='hit'?t('got'):t('np_foul_t');
+  $('#eSub').textContent=!L?t('nobody'):L.t==='hit'?t('plus1',S.names[S.turn]):t('plus1',S.names[1-S.turn]);
+  $('#eUndo').style.display=L?'':'none';
+  $('#elog').innerHTML=S.log.length?S.log.map(l=>`<li><span>${esc(l.c.w)}</span><span class="tag ${l.t==='hit'?'ok':'bad'}">${esc(t(l.t==='hit'?'tag_hit':'tag_foul'))}</span></li>`).join(''):`<li>${esc(t('np_none'))}</li>`;
+  $('#winMsg').textContent=S.winner!=null?t('won',S.names[S.winner]):'';
+  $('#next').textContent=S.winner!=null?t('again'):t('next',S.names[1-S.turn]);
+ }
+}
+let tick=null,lastBeep=99;
+function runTimer(){
+ clearInterval(tick);const endAt=Date.now()+S.left*1000;lastBeep=99;
+ tick=setInterval(()=>{
+  S.left=Math.max(0,(endAt-Date.now())/1000);const sec=Math.ceil(S.left);
+  if(sec<=5&&sec>0&&sec<lastBeep){lastBeep=sec;beep(880,.08)}
+  if(S.left<=0){finishRound(true);return}
+  $('#bar').style.width=(S.left/S.dur*100)+'%';$('#sc2').innerHTML=npScore();
+ },200);
+}
+function stopTimer(){clearInterval(tick);tick=null}
+$('#startGame').onclick=()=>{S.names=[$('#t0').value.trim()||t('t0'),$('#t1').value.trim()||t('t1')];S.pts=[0,0];S.turn=0;S.winner=null;S.log=[];S.left=S.dur;S.phase='ready';save();render();scrollTo(0,0)};
+$('#go').onclick=()=>{beep(660,.05,'sine');S.phase='play';S.left=S.dur;S.log=[];S.paused=false;S.card=npDraw();save();render();runTimer();keepAwake()};
+$('#swap').onclick=()=>{S.turn=1-S.turn;save();render()};
+$('#hit').onclick=()=>{if(S.paused)return;S.pts[S.turn]++;S.log.push({c:S.card,t:'hit'});beep(990,.06,'sine');finishRound(false)};
+$('#foul').onclick=()=>{if(S.paused)return;S.pts[1-S.turn]++;S.log.push({c:S.card,t:'foul'});beep(220,.15);finishRound(false)};
+$('#eUndo').onclick=()=>{const l=S.log.pop();if(!l)return;l.t==='hit'?S.pts[S.turn]--:S.pts[1-S.turn]--;S.card=l.c;S.winner=null;S.phase='play';S.paused=false;save();render();if(S.left>0){runTimer();keepAwake()}else finishRound(false)};
+$('#pause').onclick=()=>{stopTimer();S.paused=true;save();render()};
+$('#resume').onclick=()=>{S.paused=false;save();render();runTimer();keepAwake()};
+$('#stop').onclick=()=>finishRound(false);
+function finishRound(timeUp){
+ stopTimer();release();if(timeUp)buzz();
+ if(timeUp)S.left=0;S.paused=false;
+ if(S.goal){const a=S.pts[0]>=S.goal,b=S.pts[1]>=S.goal;if(a||b)S.winner=a&&b?(S.pts[0]>=S.pts[1]?0:1):(a?0:1)}
+ S.phase='end';save();render();scrollTo(0,0)
+}
+$('#next').onclick=()=>{
+ if(S.winner!=null){S.phase='setup';S.pts=[0,0];S.winner=null}
+ else{S.turn=1-S.turn;S.phase='ready'}
+ S.log=[];S.left=S.dur;save();render();scrollTo(0,0)
+};
+const npReset=()=>{stopTimer();release();S.phase='setup';S.pts=[0,0];S.log=[];S.winner=null;save();render()};
+$('#reset1').onclick=npReset;$('#reset2').onclick=npReset;
+
+/* ---------- Stop ---------- */
+const stSet=()=>W.st[lang][mode()];
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const TIMES=[0,60,120,180];
+const stDef=()=>({phase:'setup',pool:[...stSet().c],cats:[...stSet().c],hard:false,time:0,used:[],letter:null,key:lang+mode()});
+let T=Object.assign(stDef(),store.get('stop-state',{}));
+const stSave=()=>store.set('stop-state',T);
+function stSync(){ // colunas seguem o idioma e o modo escolhidos
+ const k=lang+mode();if(T.key===k)return;
+ T.pool=[...stSet().c];T.cats=[...stSet().c];T.key=k;stSave();
+}
+const okLetter=l=>{const s=stSet();return s.only?s.only.includes(l):(T.hard||!s.hard.includes(l))};
+const avail=()=>ABC.filter(l=>okLetter(l)&&!T.used.includes(l));
+function stChips(){
+ $('#cats').innerHTML=T.pool.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${T.cats.includes(c)}">${esc(c)}</button>`).join('');
+ $('#stTime').innerHTML=TIMES.map(x=>`<button type="button" data-t="${x}" aria-pressed="${T.time===x}">${x?x/60+' min':esc(t('st_none'))}</button>`).join('');
+ const s=stSet();
+ $('#hardRow').style.display=s.only?'none':'';$('#easyLbl').style.display=s.only?'':'none';
+ if(s.only)$('#easyLbl').textContent=t('st_easy',s.only.split('').join(', '));
+ else{$('#hardLbl').textContent=t('st_hard',s.hard.split('').join(', '));$('#hard').checked=T.hard}
+ $('#stStart').textContent=t('st_start',T.cats.length);$('#stStart').disabled=!T.cats.length;
+}
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=T.pool[+b.dataset.i];T.cats=T.cats.includes(c)?T.cats.filter(x=>x!==c):T.pool.filter(x=>x===c||T.cats.includes(x));stSave();stChips()};
+$('#stTime').onclick=e=>{const b=e.target.closest('button');if(!b)return;T.time=+b.dataset.t;stSave();stChips()};
+$('#hard').onchange=e=>{T.hard=e.target.checked;stSave();stChips()};
+$('#suggest').onclick=()=>{const s=stSet(),n=s.only?2:3;const keep=pick(s.c,n),more=pick(s.x.filter(x=>!T.cats.includes(x)),s.only?2:4);T.cats=[...keep,...more];T.pool=[...new Set([...T.cats,...T.pool])];stSave();stChips()};
+$('#classic').onclick=()=>{const c=stSet().c;T.cats=[...c];T.pool=[...new Set([...c,...T.pool.filter(x=>!c.includes(x))])];stSave();stChips()};
+$('#catForm').onsubmit=e=>{e.preventDefault();const v=$('#newCat').value.trim();if(!v)return;if(!T.pool.includes(v))T.pool.push(v);if(!T.cats.includes(v))T.cats.push(v);$('#newCat').value='';stSave();stChips()};
+let stTick=null,stLeft=0,spinning=false,stMsg='';
+function stRender(){
+ stSync();
+ document.querySelectorAll('.st').forEach(s=>s.style.display='none');
+ $('#st-'+T.phase).style.display='block';
+ if(T.phase==='setup'){stChips();return}
+ if(!spinning)$('#letter').textContent=T.letter||'?';
+ $('#stRound').textContent=T.letter?t('st_round',T.used.length):t('st_first');
+ $('#colist').innerHTML=T.cats.map(c=>`<li>${esc(c)}</li>`).join('');
+ $('#abc').innerHTML=ABC.map(l=>`<span class="${l===T.letter?'cur':T.used.includes(l)?'used':!okLetter(l)?'off':''}">${l}</span>`).join('');
+ const left=avail().length;
+ $('#drawLbl').textContent=left?t('st_draw'):t('st_out');
+ $('#draw').disabled=!left||spinning;
+ if(!stTick)$('#stClock').textContent=T.letter&&stMsg?t(stMsg):'';
+}
+function stClockShow(){const s=Math.ceil(stLeft);const c=$('#stClock');c.textContent=fmt(s);c.classList.toggle('hurry',s<=10)}
+function stStopTimer(){clearInterval(stTick);stTick=null;$('#stClock').classList.remove('hurry')}
+function stRun(){
+ stStopTimer();stMsg='';if(!T.time)return;stLeft=T.time;const end=Date.now()+T.time*1000;let lb=99;stClockShow();keepAwake();
+ stTick=setInterval(()=>{stLeft=Math.max(0,(end-Date.now())/1000);const s=Math.ceil(stLeft);if(s<=5&&s>0&&s<lb){lb=s;beep(880,.08)}stClockShow();if(stLeft<=0){stStopTimer();buzz();release();stMsg='st_timeup';stRender()}},200);
+}
+$('#stStart').onclick=()=>{T.phase='play';stSave();stRender();scrollTo(0,0)};
+$('#draw').onclick=()=>{
+ const a=avail();if(!a.length||spinning)return;
+ const final=a[Math.floor(Math.random()*a.length)];
+ const done=()=>{spinning=false;T.letter=final;T.used.push(final);$('#letter').classList.remove('spin');beep(660,.12,'sine');stSave();stRender();stRun()};
+ stStopTimer();stMsg='';$('#stClock').textContent='';
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||a.length<2){done();return}
+ spinning=true;$('#draw').disabled=true;$('#letter').classList.add('spin');
+ let n=0;const iv=setInterval(()=>{$('#letter').textContent=a[Math.floor(Math.random()*a.length)];if(++n%2)beep(300+n*20,.03,'sine');if(n>=18){clearInterval(iv);done()}},65);
+};
+$('#stopBtn').onclick=()=>{if(!T.letter)return;stStopTimer();release();buzz();stMsg='st_stopped';stRender()};
+$('#stEdit').onclick=()=>{stStopTimer();T.phase='setup';stSave();stRender()};
+$('#stReset').onclick=()=>{stStopTimer();release();stMsg='';T.used=[];T.letter=null;T.phase='setup';stSave();stRender()};
+
+/* ---------- Desenha aí ---------- */
+const COLORS=['#267F53','#F5793B','#99B7F5','#F296BD','#FCCA59','#267F53'];
+const dzCats=()=>W.dz[lang][mode()];
+function dzDraw(cat){const ws=dzCats()[cat],i=drawFrom('dz-deck-'+lang+mode()+'-'+cat,ws.length);return ws[i]}
+const dzDef=()=>({phase:'setup',names:[t('t0'),t('t1')],pts:[0,0],turn:0,dur:60,goal:0,all:true,how:'mix',act:false,cat:null,col:COLORS[0],word:null,both:false,left:60,res:null,winner:null,hid:false});
+let D=Object.assign(dzDef(),store.get('dz-state',{}));
+if(D.phase==='play')D.paused=true;
+const dzSave=()=>store.set('dz-state',D);
+const dzScore=()=>teams(D,i=>(D.both&&D.phase!=='setup')||D.turn===i,`<div class="clock ${D.phase==='play'&&D.left<=10?'hurry':''}"><div class="t">${D.phase==='play'?fmt(D.left):'vs'}</div></div>`);
+function dzChips(){
+ $('#dzDur').innerHTML=[45,60,90,120].map(d=>`<button type="button" data-d="${d}" aria-pressed="${D.dur===d}">${fmtDur(d)}</button>`).join('');
+ $('#dzGoal').innerHTML=[0,5,10,15].map(g=>`<button type="button" data-g="${g}" aria-pressed="${D.goal===g}">${g?esc(t('pts',g)):esc(t('no_limit'))}</button>`).join('');
+ $('#dzHow').innerHTML=['mix','draw','act'].map(h=>`<button type="button" data-w="${h}" aria-pressed="${D.how===h}">${esc(t('how_'+h))}</button>`).join('');
+ $('#d0').value=D.names[0];$('#d1').value=D.names[1];$('#dzAll').checked=D.all;
+}
+$('#dzDur').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.dur=+b.dataset.d;dzChips();dzSave()};
+$('#dzGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.goal=+b.dataset.g;dzChips();dzSave()};
+$('#dzHow').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.how=b.dataset.w;dzChips();dzSave()};
+$('#dzAll').onchange=e=>{D.all=e.target.checked;dzSave()};
+const catTag=el=>{el.textContent=D.both?D.cat+' · '+t('dz_all'):D.cat;el.style.background=D.col;el.style.color=['#267F53','#267F53'].includes(D.col)?'#fff':'#267F53'};
+function dzPickCat(){const names=Object.keys(dzCats()),i=Math.floor(Math.random()*names.length);D.cat=names[i];D.col=COLORS[i%COLORS.length]}
+function dzNewTurn(){dzPickCat();D.act=D.how==='act'||(D.how==='mix'&&Math.random()<.5);D.both=D.all&&Math.random()<1/6;D.word=null;D.res=null;D.left=D.dur;D.phase='ready'}
+function dzRender(){
+ document.querySelectorAll('.dz').forEach(x=>x.style.display='none');
+ $('#dz-'+D.phase).style.display='block';
+ ['#dzSc1','#dzSc2','#dzSc3'].forEach(x=>$(x).innerHTML=dzScore());
+ if(D.phase==='setup')dzChips();
+ if(D.phase==='ready'){
+  if(!dzCats()[D.cat])dzPickCat(); // idioma ou modo mudou antes de ver a palavra
+  $('#dzWho').textContent=D.both?t('dz_special'):t('up_next');
+  $('#dzTeam').textContent=D.both?t('dz_all'):D.names[D.turn];
+  catTag($('#dzCatR'));$('#dzModeR').textContent=t(D.act?'m_act':'m_draw');
+  $('#dzTip').textContent=D.both?t('dz_tip_all'):t('dz_tip');
+ }
+ if(D.phase==='play'){
+  catTag($('#dzCat'));$('#dzMode').textContent=t(D.act?'m_act':'m_draw');$('#dzCard').classList.toggle('act',!!D.act);$('#dzWord').textContent=D.word;
+  $('#dzCard').classList.toggle('hid',D.hid||!!D.paused);$('#dzHide').textContent=D.hid?t('dz_show'):t('dz_hide');
+  $('#dzBar').style.width=(D.left/D.dur*100)+'%';
+  const a=$('#dzActs');a.classList.toggle('three',D.both);
+  a.innerHTML=D.both?`<button class="big ok" data-r="0"><span>${esc(D.names[0])}<small>${esc(t('dz_first'))}</small></span></button><button class="big ok" data-r="1"><span>${esc(D.names[1])}<small>${esc(t('dz_first'))}</small></span></button><button class="big none" data-r="x">${esc(t('dz_none'))}</button>`
+   :`<button class="big ok" data-r="${D.turn}"><span>${esc(t('dz_hit'))}<small>${esc(t('hit_s'))}</small></span></button><button class="big bad" data-r="x"><span>${esc(t('dz_miss'))}<small>${esc(t('dz_miss_s'))}</small></span></button>`;
+ }
+ $('#dzPaused').classList.toggle('on',D.phase==='play'&&!!D.paused);
+ if(D.phase==='end'){
+  const r=D.res;
+  $('#dzETitle').textContent=r==null?t('time_up'):r==='x'?t('dz_none'):t('got');
+  $('#dzESub').textContent=r!=null&&r!=='x'?t('plus1',D.names[r]):t('nobody');
+  $('#dzEWord').textContent=D.word;
+  $('#dzWin').textContent=D.winner!=null?t('won',D.names[D.winner]):'';
+  $('#dzUndo').style.display=r!=null&&r!=='x'?'':'none';
+  $('#dzNext').textContent=D.winner!=null?t('again'):t('next',D.names[1-D.turn]);
+ }
+}
+let dzTick=null;
+function dzStop(){clearInterval(dzTick);dzTick=null}
+function dzRun(){
+ dzStop();const end=Date.now()+D.left*1000;let lb=99;keepAwake();
+ dzTick=setInterval(()=>{D.left=Math.max(0,(end-Date.now())/1000);const s=Math.ceil(D.left);if(s<=5&&s>0&&s<lb){lb=s;beep(880,.08)}
+  if(D.left<=0){dzStop();buzz();release();D.res=null;D.phase='end';dzSave();dzRender();return}
+  $('#dzBar').style.width=(D.left/D.dur*100)+'%';$('#dzSc2').innerHTML=dzScore()},200);
+}
+$('#dzStart').onclick=()=>{D.names=[$('#d0').value.trim()||t('t0'),$('#d1').value.trim()||t('t1')];D.pts=[0,0];D.turn=0;D.winner=null;dzNewTurn();dzSave();dzRender();scrollTo(0,0)};
+$('#dzGo').onclick=()=>{beep(660,.05,'sine');D.word=dzDraw(D.cat);D.left=D.dur;D.hid=false;D.paused=false;D.phase='play';dzSave();dzRender();dzRun()};
+$('#dzSwap').onclick=()=>{D.turn=1-D.turn;dzSave();dzRender()};
+$('#dzHide').onclick=()=>{D.hid=!D.hid;dzSave();dzRender()};
+$('#dzActs').onclick=e=>{const b=e.target.closest('button');if(!b||D.paused)return;const r=b.dataset.r;dzStop();release();
+ if(r==='x'){D.res='x'}else{D.res=+r;D.pts[+r]++;beep(990,.06,'sine')}
+ if(D.goal&&D.res!=='x'&&D.pts[D.res]>=D.goal)D.winner=D.res;
+ D.phase='end';dzSave();dzRender();scrollTo(0,0)};
+$('#dzUndo').onclick=()=>{if(D.res==null||D.res==='x')return;D.pts[D.res]--;D.res=null;D.winner=null;D.phase='play';D.paused=false;dzSave();dzRender();if(D.left>0)dzRun();else{D.phase='end';dzSave();dzRender()}};
+$('#dzPause').onclick=()=>{dzStop();D.paused=true;dzSave();dzRender()};
+$('#dzResume').onclick=()=>{D.paused=false;dzSave();dzRender();dzRun()};
+$('#dzNext').onclick=()=>{if(D.winner!=null){D.phase='setup';D.pts=[0,0];D.winner=null}else{D.turn=1-D.turn;dzNewTurn()}dzSave();dzRender();scrollTo(0,0)};
+const dzReset=()=>{dzStop();release();D.phase='setup';D.pts=[0,0];D.winner=null;dzSave();dzRender()};
+$('#dzReset1').onclick=dzReset;$('#dzReset2').onclick=dzReset;
+
+/* ---------- aplicar idioma e modo em tudo ---------- */
+function refreshAll(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+ document.documentElement.classList.toggle('kids',kids);
+ document.title=t('site');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ document.querySelectorAll('.tools').forEach(syncTools);
+ {const h=$('.hero h1');h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map(w=>'<span class="hw" aria-hidden="true">'+[...w].map(c=>'<span>'+esc(c)+'</span>').join('')+'</span>').join(' ')}
+ $('.hero p').textContent=kids?STR[lang].lead+' '+STR[lang].lead_k:STR[lang].lead;
+ S.names=fixNames(S.names);D.names=fixNames(D.names);
+ renderHome();render();stRender();dzRender();
+}
+
+/* rotas */
+const VIEWS={'nao-pode':'#v-np','stop':'#v-stop','desenha-ai':'#v-dz'};
+function route(){
+ const h=location.hash.slice(1);
+ const v=VIEWS[h]||'#v-home';
+ document.querySelectorAll('.view').forEach(m=>m.classList.toggle('on','#'+m.id===v));
+ if(h!=='nao-pode'&&S.phase==='play'&&!S.paused){stopTimer();S.paused=true;save();render()}
+ if(h!=='stop'&&stTick){stStopTimer();stRender()}
+ if(h!=='desenha-ai'&&D.phase==='play'&&!D.paused){dzStop();D.paused=true;dzSave();dzRender()}
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+refreshAll();route();
+}
+</script>
+<canvas id="dots" aria-hidden="true"></canvas>
+<script>
+/* fundo pontilhado: os pontos viram X perto do mouse */
+(()=>{
+ const cv=document.getElementById('dots'),cx=cv.getContext('2d'),G=22,R=110,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let W=0,H=0,dpr=1,cols=0,rows=0,v=new Float32Array(0),z=new Float32Array(0),mx=-1e4,my=-1e4,raf=0;
+ function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/G)+1;rows=Math.ceil(H/G)+1;v=new Float32Array(cols*rows);z=new Float32Array(cols*rows);draw()}
+ function draw(){
+  let busy=false;cx.clearRect(0,0,W,H);cx.fillStyle=cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.lineCap='round';
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const x=i*G+G/2,y=j*G+G/2,k=j*cols+i,d=Math.hypot(x-mx,y-my),tg=d<R?1:0;
+   if(d<R)z[k]=1-d/R;let t=v[k];t=still?tg:t+(tg-t)*(tg>t?.35:.06);if(Math.abs(tg-t)<.01)t=tg;else busy=true;v[k]=t;
+   if(t<.99){cx.globalAlpha=1-t;cx.beginPath();cx.arc(x,y,2.2,0,7);cx.fill()}
+   if(t>.01){const f=z[k],s=(1.8+5.4*f*f)*t;cx.lineWidth=1.2+1.2*f;cx.globalAlpha=t;cx.beginPath();cx.moveTo(x-s,y-s);cx.lineTo(x+s,y+s);cx.moveTo(x+s,y-s);cx.lineTo(x-s,y+s);cx.stroke()}
+  }
+  cx.globalAlpha=1;raf=busy?requestAnimationFrame(draw):0;
+ }
+ const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ addEventListener('resize',size);
+ if(matchMedia('(hover:hover)').matches){
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;go()},{passive:true});
+  document.addEventListener('pointerleave',()=>{mx=my=-1e4;go()});
+  addEventListener('blur',()=>{mx=my=-1e4;go()});
+ }
+ size();
+})();
+</script>
+</body>
+</html>
