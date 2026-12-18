@@ -314,7 +314,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <p class="hint" style="margin:0 0 6px" id="upNext"></p>
    <h2 class="big-t" id="readyTeam"></h2>
    <p class="hint" data-t="np_tip"></p>
-   <div style="margin-top:20px"><button class="prim" id="go" data-t="np_go"></button></div>
+   <div style="margin-top:20px"><button class="prim next" id="go" data-t="np_go"></button></div>
   </div>
   <div class="row"><button class="ghost" id="swap" data-t="swap"></button><button class="ghost" id="reset1" data-t="new_game"></button></div>
  </section>
@@ -432,7 +432,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <h2 class="big-t" id="dzTeam"></h2>
    <div class="tags"><span class="cat how" id="dzModeR"></span><span class="cat" id="dzCatR"></span></div>
    <p class="hint" id="dzTip"></p>
-   <div style="margin-top:20px"><button class="prim" id="dzGo" data-t="dz_go"></button></div>
+   <div style="margin-top:20px"><button class="prim next" id="dzGo" data-t="dz_go"></button></div>
   </div>
   <div class="row"><button class="ghost" id="dzSwap" data-t="swap"></button><button class="ghost" id="dzReset1" data-t="new_game"></button></div>
  </section>
@@ -502,12 +502,12 @@ pt:{
  paused:'Pausado',resume:'Continuar',pause:'Pausar',undo:'Desfazer',time_up:'Acabou o tempo!',
  nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para '+doTime(n).replace(/^do /,'o '),won:n=>n+' venceu a partida!',again:'Jogar de novo',
  next:n=>'Vez '+doTime(n),got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
- np_tip:'Escolham o passador e entreguem o celular a ele. Alguém do outro time fica de olho nas infrações.',
+ np_tip:'Escolham quem vai dar as dicas e entreguem o celular a essa pessoa. Alguém do outro time fica de olho nas infrações.',
  np_tip_k:'Escolham quem vai dar as dicas. Um adulto pode ajudar a ler a carta.',
  np_go:'Valendo! Mostrar carta',np_hit:'Acertou',np_foul:'Infração',np_foul_s:'+1 para o outro time e passa a vez',np_foul_t:'Infração!',
  np_none:'Nenhuma carta nesta vez.',tag_hit:'acertou',tag_foul:'infração',
  np_rules:`<li><b>Objetivo:</b> fazer seu time adivinhar a palavra dentro do tempo, sem dizer as dicas óbvias.</li>
-<li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe um passador, que segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
+<li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe quem vai dar as dicas. Essa pessoa segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
 <li><b>Não vale:</b> falar a palavra principal, as cinco palavras proibidas ou termos muito parecidos, fazer mímica, gestos ou sons, nem usar outro idioma. Também não dá para pular carta.</li>
 <li><b>Pontuação:</b> cada vez vale no máximo 1 ponto. Acertou, toque em <b>Acertou</b>: o time ganha o ponto e a vez passa para o outro time, mesmo que ainda tenha tempo. Escorregou e falou o que não podia, toque em <b>Infração</b>: o ponto vai para o outro time e a vez também passa.</li>
 <li>Se o tempo acabar sem acerto, ninguém pontua e a vez passa para o outro time.</li>`,
