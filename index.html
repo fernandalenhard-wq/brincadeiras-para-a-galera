@@ -699,6 +699,7 @@ function npChips(){
 }
 $('#dur').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.dur=+b.dataset.d;npChips();save()};
 $('#goal').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;npChips();save()};
+['#t0','#t1'].forEach((q,i)=>$(q).oninput=e=>{S.names[i]=e.target.value;save()});
 function teams(st,active,clock){
  const tm=i=>`<div class="team ${active(i)?'act':''}"><div class="n">${esc(st.names[i])}</div><div class="p">${st.pts[i]}</div></div>`;
  return tm(0)+clock+tm(1);
@@ -845,6 +846,7 @@ $('#dzDur').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.dur=+b
 $('#dzGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.goal=+b.dataset.g;dzChips();dzSave()};
 $('#dzHow').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.how=b.dataset.w;dzChips();dzSave()};
 $('#dzAll').onchange=e=>{D.all=e.target.checked;dzSave()};
+['#d0','#d1'].forEach((q,i)=>$(q).oninput=e=>{D.names[i]=e.target.value;dzSave()});
 const catTag=el=>{el.textContent=D.both?D.cat+' · '+t('dz_all'):D.cat;el.style.background=D.col;el.style.color=['#267F53','#267F53'].includes(D.col)?'#fff':'#267F53'};
 function dzPickCat(){const names=Object.keys(dzCats()),i=Math.floor(Math.random()*names.length);D.cat=names[i];D.col=COLORS[i%COLORS.length]}
 function dzNewTurn(){dzPickCat();D.act=D.how==='act'||(D.how==='mix'&&Math.random()<.5);D.both=D.all&&Math.random()<1/6;D.word=null;D.res=null;D.left=D.dur;D.phase='ready'}
