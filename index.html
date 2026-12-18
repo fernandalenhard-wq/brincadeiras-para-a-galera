@@ -343,7 +343,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <h2 class="center" id="eTitle"></h2>
    <p class="hint" id="eSub"></p>
    <p class="win" id="winMsg"></p>
-   <ul class="log" id="elog"></ul>
+   <div id="eWas" class="center"><p class="hint" style="margin-top:14px" data-t="dz_was"></p><p class="lil" id="eWord" style="font-size:36px;margin:4px 0 0"></p></div>
   </div>
   <button class="prim next" id="next"></button>
   <div class="row"><button class="ghost" id="eUndo" data-t="undo"></button><button class="ghost" id="reset2" data-t="new_game"></button></div>
@@ -735,7 +735,7 @@ function render(){
   $('#eParty').style.display=L&&L.t==='hit'?'':'none';
   $('#eSub').textContent=!L?t('nobody'):L.t==='hit'?t('plus1',S.names[S.turn]):t('plus1',S.names[1-S.turn]);
   $('#eUndo').style.display=L?'':'none';
-  $('#elog').innerHTML=S.log.length?S.log.map(l=>`<li><span>${esc(l.c.w)}</span><span class="tag ${l.t==='hit'?'ok':'bad'}">${esc(t(l.t==='hit'?'tag_hit':'tag_foul'))}</span></li>`).join(''):`<li>${esc(t('np_none'))}</li>`;
+  const w=(L&&L.c||S.card||{}).w;$('#eWas').style.display=w?'':'none';$('#eWord').textContent=w||'';
   $('#winMsg').textContent=S.winner!=null?t('won',S.names[S.winner]):'';
   $('#next').textContent=S.winner!=null?t('again'):t('next',S.names[1-S.turn]);
  }
