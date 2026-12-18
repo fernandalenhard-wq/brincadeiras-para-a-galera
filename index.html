@@ -112,6 +112,9 @@ input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1px solid va
 details{margin-top:4px}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .rules{margin:6px 0 0;padding-left:20px}.rules li{margin:6px 0}
+.party{font-size:64px;line-height:1;text-align:center;margin:4px 0 8px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.party{animation:none}}
 .prim.next{min-height:76px;font-size:26px;border-radius:18px}
 .big-t{font-size:clamp(34px,10vw,48px);text-align:center}
 .center{text-align:center}
@@ -336,6 +339,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="np-end" class="np">
   <div class="score" id="sc3"></div>
   <div class="box">
+   <div class="party" id="eParty" aria-hidden="true">🎉</div>
    <h2 class="center" id="eTitle"></h2>
    <p class="hint" id="eSub"></p>
    <p class="win" id="winMsg"></p>
@@ -452,6 +456,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="dz-end" class="dz">
   <div class="score" id="dzSc3"></div>
   <div class="box center">
+   <div class="party" id="dzParty" aria-hidden="true">🎉</div>
    <h2 id="dzETitle"></h2>
    <p class="hint" id="dzESub"></p>
    <p class="hint" style="margin-top:14px" data-t="dz_was"></p>
@@ -727,6 +732,7 @@ function render(){
  if(S.phase==='end'){
   const L=S.log[S.log.length-1];
   $('#eTitle').textContent=!L?t('time_up'):L.t==='hit'?t('got'):t('np_foul_t');
+  $('#eParty').style.display=L&&L.t==='hit'?'':'none';
   $('#eSub').textContent=!L?t('nobody'):L.t==='hit'?t('plus1',S.names[S.turn]):t('plus1',S.names[1-S.turn]);
   $('#eUndo').style.display=L?'':'none';
   $('#elog').innerHTML=S.log.length?S.log.map(l=>`<li><span>${esc(l.c.w)}</span><span class="tag ${l.t==='hit'?'ok':'bad'}">${esc(t(l.t==='hit'?'tag_hit':'tag_foul'))}</span></li>`).join(''):`<li>${esc(t('np_none'))}</li>`;
@@ -878,6 +884,7 @@ function dzRender(){
  if(D.phase==='end'){
   const r=D.res;
   $('#dzETitle').textContent=r==null?t('time_up'):r==='x'?t('dz_none'):t('got');
+  $('#dzParty').style.display=r!=null&&r!=='x'?'':'none';
   $('#dzESub').textContent=r!=null&&r!=='x'?t('plus1',D.names[r]):t('nobody');
   $('#dzEWord').textContent=D.word;
   $('#dzWin').textContent=D.winner!=null?t('won',D.names[D.winner]):'';
