@@ -74,8 +74,6 @@ font-family:"Lilita One",Impact,sans-serif;font-size:clamp(26px,8vw,38px);text-t
 .forb ol{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:8px}
 .forb li{background:#fff;color:#5C5852;border:1px solid var(--line);border-radius:12px;padding:7px 10px;text-align:center;
 font-family:"Lilita One",Impact,sans-serif;font-size:clamp(19px,5.6vw,25px);text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere}
-.card.blur .word,.card.blur li{color:transparent;text-shadow:0 0 14px rgba(92,88,82,.5)}
-.card.blur .word{text-shadow:0 0 14px rgba(92,88,82,.5)}
 .card.flash{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
 
@@ -112,6 +110,12 @@ input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1px solid va
 details{margin-top:4px}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .rules{margin:6px 0 0;padding-left:20px}.rules li{margin:6px 0}
+.party{font-size:64px;line-height:1;text-align:center;margin:4px 0 8px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.party{animation:none}}
+.box h2.end-t{font-size:clamp(46px,13vw,64px);margin-bottom:8px}
+.hint.was b{color:var(--title);font-weight:800}
+.prim.next{min-height:76px;font-size:26px;border-radius:18px}
 .big-t{font-size:clamp(34px,10vw,48px);text-align:center}
 .center{text-align:center}
 .hint{color:var(--soft);text-align:center;margin:10px 0 0}
@@ -150,11 +154,13 @@ width:min(100%,280px);margin:8px auto 0;padding:20px 0 26px;}
 .sketch{text-align:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tags .cat{margin-top:10px}
 .cat.how{background:#fff;color:#5C5852}
-.sketch.act .paper{background-image:none;background:#F2EFE4}
 .paper{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;min-height:150px;display:grid;place-items:center;padding:16px;
 background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:100% 28px}
 .dw{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(34px,11vw,56px);color:#5C5852;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
-.sketch.hid .dw{color:transparent;text-shadow:0 0 18px rgba(92,88,82,.45)}
+/* palavra escondida: rabiscada como no caderno */
+.sketch.hid .dw,.card.blur .word,.card.blur li{color:transparent!important;text-shadow:none!important;position:relative}
+.sketch.hid .dw::after,.card.blur .word::after,.card.blur li::after{content:'';position:absolute;inset:-2px -6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M2 9 L7 92 L15 9 L22 83 L28 9 L35 90 L42 9 L49 83 L57 14 L62 86 L67 10 L74 91 L81 13 L88 86 L96 9 L103 90 L109 15 L116 86 L123 13 L131 87 L140 12 L146 90 L154 9 L160 87 L166 12 L174 91 L181 10 L187 83 L194 18 L199 86 L207 16' fill='none' stroke='%235C5852' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.9'/%3E%3Cpath d='M2 19 L8 81 L19 15 L26 83 L36 15 L46 83 L55 21 L64 79 L74 17 L85 82 L95 19 L102 83 L112 18 L123 81 L131 18 L139 85 L148 20 L157 76 L167 18 L175 85 L183 21 L190 78 L197 17 L205 81' fill='none' stroke='%235C5852' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.75'/%3E%3Cpath d='M4 8 L10 95 L23 14 L34 89 L45 13 L58 89 L69 8 L80 91 L90 6 L103 92 L113 10 L122 90 L133 13 L145 95 L155 8 L166 86 L178 9 L187 91 L200 9 L210 95' fill='none' stroke='%235C5852' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.card.blur .word::after,.card.blur li::after{inset:6px 14%}
 .peek{margin-top:12px;color:#5C5852;background:#fff}
 .acts.three{grid-template-columns:1fr 1fr}
 .acts.three .none{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--panel);color:var(--ink)}
@@ -310,10 +316,8 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="np-ready" class="np">
   <div class="score" id="sc1"></div>
   <div class="box center">
-   <p class="hint" style="margin:0 0 6px" data-t="up_next"></p>
-   <h2 class="big-t" id="readyTeam"></h2>
    <p class="hint" data-t="np_tip"></p>
-   <div style="margin-top:20px"><button class="prim" id="go" data-t="np_go"></button></div>
+   <div style="margin-top:20px"><button class="prim next" id="go" data-t="np_go"></button></div>
   </div>
   <div class="row"><button class="ghost" id="swap" data-t="swap"></button><button class="ghost" id="reset1" data-t="new_game"></button></div>
  </section>
@@ -326,8 +330,8 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <div class="forb"><svg class="thumb"><use href="#down"/></svg><ol id="forb"></ol></div>
   </div>
   <div class="acts">
-   <button class="big ok" id="hit"><span><span data-t="np_hit"></span><small data-t="hit_s"></small></span></button>
    <button class="big bad" id="foul"><span><span data-t="np_foul"></span><small data-t="np_foul_s"></small></span></button>
+   <button class="big ok" id="hit"><span><span data-t="np_hit"></span><small data-t="hit_s"></small></span></button>
   </div>
   <div class="row"><button class="ghost" id="pause" data-t="pause"></button><button class="ghost" id="stop" data-t="skip"></button></div>
  </section>
@@ -335,12 +339,13 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="np-end" class="np">
   <div class="score" id="sc3"></div>
   <div class="box">
-   <h2 class="center" id="eTitle"></h2>
+   <div class="party" id="eParty" aria-hidden="true">🎉</div>
+   <h2 class="center end-t" id="eTitle"></h2>
    <p class="hint" id="eSub"></p>
    <p class="win" id="winMsg"></p>
-   <ul class="log" id="elog"></ul>
+   <p class="hint was" id="eWas"><span data-t="dz_was"></span> <b id="eWord"></b></p>
   </div>
-  <button class="prim" id="next"></button>
+  <button class="prim next" id="next"></button>
   <div class="row"><button class="ghost" id="eUndo" data-t="undo"></button><button class="ghost" id="reset2" data-t="new_game"></button></div>
  </section>
 
@@ -431,7 +436,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <h2 class="big-t" id="dzTeam"></h2>
    <div class="tags"><span class="cat how" id="dzModeR"></span><span class="cat" id="dzCatR"></span></div>
    <p class="hint" id="dzTip"></p>
-   <div style="margin-top:20px"><button class="prim" id="dzGo" data-t="dz_go"></button></div>
+   <div style="margin-top:20px"><button class="prim next" id="dzGo" data-t="dz_go"></button></div>
   </div>
   <div class="row"><button class="ghost" id="dzSwap" data-t="swap"></button><button class="ghost" id="dzReset1" data-t="new_game"></button></div>
  </section>
@@ -451,13 +456,13 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="dz-end" class="dz">
   <div class="score" id="dzSc3"></div>
   <div class="box center">
-   <h2 id="dzETitle"></h2>
+   <div class="party" id="dzParty" aria-hidden="true">🎉</div>
+   <h2 class="end-t" id="dzETitle"></h2>
    <p class="hint" id="dzESub"></p>
-   <p class="hint" style="margin-top:14px" data-t="dz_was"></p>
-   <p class="lil" id="dzEWord" style="font-size:36px;margin:4px 0 0"></p>
+   <p class="hint was"><span data-t="dz_was"></span> <b id="dzEWord"></b></p>
    <p class="win" id="dzWin"></p>
   </div>
-  <button class="prim" id="dzNext"></button>
+  <button class="prim next" id="dzNext"></button>
   <div class="row"><button class="ghost" id="dzUndo" data-t="undo"></button><button class="ghost" id="dzReset2" data-t="new_game"></button></div>
  </section>
 
@@ -477,6 +482,9 @@ if(lang!=='pt'&&lang!=='en')lang='pt';
 const mode=()=>kids?'k':'n';
 
 /* ---------- textos ---------- */
+/* nome do time sem presumir gênero: "do time fer", ou "do Time Azul" se o nome já começa com time */
+const isTime=n=>/^(o\s+)?time\b/i.test(n.trim());
+const doTime=n=>isTime(n)?'do '+n.trim().replace(/^o\s+/i,''):'do time '+n;
 const STR={
 pt:{
  hello:'Olá, galera',site:'Jogos para a galera',
@@ -494,16 +502,16 @@ pt:{
  np_sample:['Vulcão',['lava','erupção']],dz_sample:['Ação',['pescar']],
  new_game:'Nova partida',team1:'Nome do time 1',team2:'Nome do time 2',t0:'Time Azul',t1:'Time Amarelo',
  turn_time:'Tempo de cada vez',win_at:'Ganha quem chegar a',start:'Começar',how:'Como funciona',
- no_limit:'Sem limite',pts:n=>n+' pontos',up_next:'Agora é a vez do',swap:'Trocar a vez',
+ no_limit:'Sem limite',pts:n=>n+' pontos',swap:'Trocar a vez',
  paused:'Pausado',resume:'Continuar',pause:'Pausar',undo:'Desfazer',time_up:'Acabou o tempo!',
- nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para o '+n,won:n=>n+' venceu a partida!',again:'Jogar de novo',
- next:n=>'Próxima: vez do '+n,got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
- np_tip:'Escolham o passador e entreguem o celular a ele. Alguém do outro time fica de olho nas infrações.',
+ nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para '+doTime(n).replace(/^do /,'o '),won:n=>n+' venceu a partida!',again:'Jogar de novo',
+ next:n=>'Vez '+doTime(n),got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
+ np_tip:'Escolham quem vai dar as dicas e entreguem o celular a essa pessoa. Alguém do outro time fica de olho nas infrações.',
  np_tip_k:'Escolham quem vai dar as dicas. Um adulto pode ajudar a ler a carta.',
  np_go:'Valendo! Mostrar carta',np_hit:'Acertou',np_foul:'Infração',np_foul_s:'+1 para o outro time e passa a vez',np_foul_t:'Infração!',
  np_none:'Nenhuma carta nesta vez.',tag_hit:'acertou',tag_foul:'infração',
  np_rules:`<li><b>Objetivo:</b> fazer seu time adivinhar a palavra dentro do tempo, sem dizer as dicas óbvias.</li>
-<li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe um passador, que segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
+<li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe quem vai dar as dicas. Essa pessoa segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
 <li><b>Não vale:</b> falar a palavra principal, as cinco palavras proibidas ou termos muito parecidos, fazer mímica, gestos ou sons, nem usar outro idioma. Também não dá para pular carta.</li>
 <li><b>Pontuação:</b> cada vez vale no máximo 1 ponto. Acertou, toque em <b>Acertou</b>: o time ganha o ponto e a vez passa para o outro time, mesmo que ainda tenha tempo. Escorregou e falou o que não podia, toque em <b>Infração</b>: o ponto vai para o outro time e a vez também passa.</li>
 <li>Se o tempo acabar sem acerto, ninguém pontua e a vez passa para o outro time.</li>`,
@@ -562,7 +570,7 @@ en:{
  np_sample:['Volcano',['lava','erupt']],dz_sample:['Action',['fish']],
  new_game:'New game',team1:'Team 1 name',team2:'Team 2 name',t0:'Blue Team',t1:'Yellow Team',
  turn_time:'Time per turn',win_at:'First to reach',start:'Start',how:'How to play',
- no_limit:'No limit',pts:n=>n+' points',up_next:'Up next',swap:'Switch turn',
+ no_limit:'No limit',pts:n=>n+' points',swap:'Switch turn',
  paused:'Paused',resume:'Resume',pause:'Pause',undo:'Undo',time_up:"Time's up!",
  nobody:'Nobody scored this turn.',plus1:n=>'+1 for '+n,won:n=>n+' wins the game!',again:'Play again',
  next:n=>'Next: '+n,got:'Got it!',hit_s:'+1 and pass the turn',skip:'Pass without a point',
@@ -716,16 +724,17 @@ function render(){
  $('#np-'+S.phase).style.display='block';
  ['#sc1','#sc2','#sc3'].forEach(s=>$(s).innerHTML=npScore());
  if(S.phase==='setup')npChips();
- if(S.phase==='ready')$('#readyTeam').textContent=S.names[S.turn];
+ 
  if(S.phase==='play'){npCard();$('#bar').style.width=(S.left/S.dur*100)+'%'}
  $('#pausedBox').classList.toggle('on',S.phase==='play'&&!!S.paused);
  $('#card').classList.toggle('blur',S.phase==='play'&&!!S.paused);
  if(S.phase==='end'){
   const L=S.log[S.log.length-1];
   $('#eTitle').textContent=!L?t('time_up'):L.t==='hit'?t('got'):t('np_foul_t');
+  $('#eParty').style.display=L&&L.t==='hit'?'':'none';
   $('#eSub').textContent=!L?t('nobody'):L.t==='hit'?t('plus1',S.names[S.turn]):t('plus1',S.names[1-S.turn]);
   $('#eUndo').style.display=L?'':'none';
-  $('#elog').innerHTML=S.log.length?S.log.map(l=>`<li><span>${esc(l.c.w)}</span><span class="tag ${l.t==='hit'?'ok':'bad'}">${esc(t(l.t==='hit'?'tag_hit':'tag_foul'))}</span></li>`).join(''):`<li>${esc(t('np_none'))}</li>`;
+  const w=(L&&L.c||S.card||{}).w;$('#eWas').style.display=w?'':'none';$('#eWord').textContent=w||'';
   $('#winMsg').textContent=S.winner!=null?t('won',S.names[S.winner]):'';
   $('#next').textContent=S.winner!=null?t('again'):t('next',S.names[1-S.turn]);
  }
@@ -847,7 +856,7 @@ $('#dzGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.goal=
 $('#dzHow').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.how=b.dataset.w;dzChips();dzSave()};
 $('#dzAll').onchange=e=>{D.all=e.target.checked;dzSave()};
 ['#d0','#d1'].forEach((q,i)=>$(q).oninput=e=>{D.names[i]=e.target.value;dzSave()});
-const catTag=el=>{el.textContent=D.both?D.cat+' · '+t('dz_all'):D.cat;el.style.background=D.col;el.style.color=['#267F53','#267F53'].includes(D.col)?'#fff':'#267F53'};
+const catTag=el=>{el.textContent=D.both?D.cat+' · '+t('dz_all'):D.cat;el.style.background=D.col;el.style.color=['#267F53','#F5793B'].includes(D.col)?'#fff':'#5C5852'};
 function dzPickCat(){const names=Object.keys(dzCats()),i=Math.floor(Math.random()*names.length);D.cat=names[i];D.col=COLORS[i%COLORS.length]}
 function dzNewTurn(){dzPickCat();D.act=D.how==='act'||(D.how==='mix'&&Math.random()<.5);D.both=D.all&&Math.random()<1/6;D.word=null;D.res=null;D.left=D.dur;D.phase='ready'}
 function dzRender(){
@@ -857,8 +866,9 @@ function dzRender(){
  if(D.phase==='setup')dzChips();
  if(D.phase==='ready'){
   if(!dzCats()[D.cat])dzPickCat(); // idioma ou modo mudou antes de ver a palavra
-  $('#dzWho').textContent=D.both?t('dz_special'):t('up_next');
-  $('#dzTeam').textContent=D.both?t('dz_all'):D.names[D.turn];
+  // a vez do time já aparece no placar; só a rodada especial ganha título
+  $('#dzWho').textContent=D.both?t('dz_special'):'';$('#dzWho').style.display=D.both?'':'none';
+  $('#dzTeam').textContent=D.both?t('dz_all'):'';$('#dzTeam').style.display=D.both?'':'none';
   catTag($('#dzCatR'));$('#dzModeR').textContent=t(D.act?'m_act':'m_draw');
   $('#dzTip').textContent=D.both?t('dz_tip_all'):t('dz_tip');
  }
@@ -868,12 +878,13 @@ function dzRender(){
   $('#dzBar').style.width=(D.left/D.dur*100)+'%';
   const a=$('#dzActs');a.classList.toggle('three',D.both);
   a.innerHTML=D.both?`<button class="big ok" data-r="0"><span>${esc(D.names[0])}<small>${esc(t('dz_first'))}</small></span></button><button class="big ok" data-r="1"><span>${esc(D.names[1])}<small>${esc(t('dz_first'))}</small></span></button><button class="big none" data-r="x">${esc(t('dz_none'))}</button>`
-   :`<button class="big ok" data-r="${D.turn}"><span>${esc(t('dz_hit'))}<small>${esc(t('hit_s'))}</small></span></button><button class="big bad" data-r="x"><span>${esc(t('dz_miss'))}<small>${esc(t('dz_miss_s'))}</small></span></button>`;
+   :`<button class="big bad" data-r="x"><span>${esc(t('dz_miss'))}<small>${esc(t('dz_miss_s'))}</small></span></button><button class="big ok" data-r="${D.turn}"><span>${esc(t('dz_hit'))}<small>${esc(t('hit_s'))}</small></span></button>`;
  }
  $('#dzPaused').classList.toggle('on',D.phase==='play'&&!!D.paused);
  if(D.phase==='end'){
   const r=D.res;
   $('#dzETitle').textContent=r==null?t('time_up'):r==='x'?t('dz_none'):t('got');
+  $('#dzParty').style.display=r!=null&&r!=='x'?'':'none';
   $('#dzESub').textContent=r!=null&&r!=='x'?t('plus1',D.names[r]):t('nobody');
   $('#dzEWord').textContent=D.word;
   $('#dzWin').textContent=D.winner!=null?t('won',D.names[D.winner]):'';
