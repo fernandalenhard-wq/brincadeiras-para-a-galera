@@ -310,7 +310,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
  <section id="np-ready" class="np">
   <div class="score" id="sc1"></div>
   <div class="box center">
-   <p class="hint" style="margin:0 0 6px" data-t="up_next"></p>
+   <p class="hint" style="margin:0 0 6px" id="upNext"></p>
    <h2 class="big-t" id="readyTeam"></h2>
    <p class="hint" data-t="np_tip"></p>
    <div style="margin-top:20px"><button class="prim" id="go" data-t="np_go"></button></div>
@@ -326,8 +326,8 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <div class="forb"><svg class="thumb"><use href="#down"/></svg><ol id="forb"></ol></div>
   </div>
   <div class="acts">
-   <button class="big ok" id="hit"><span><span data-t="np_hit"></span><small data-t="hit_s"></small></span></button>
    <button class="big bad" id="foul"><span><span data-t="np_foul"></span><small data-t="np_foul_s"></small></span></button>
+   <button class="big ok" id="hit"><span><span data-t="np_hit"></span><small data-t="hit_s"></small></span></button>
   </div>
   <div class="row"><button class="ghost" id="pause" data-t="pause"></button><button class="ghost" id="stop" data-t="skip"></button></div>
  </section>
@@ -477,6 +477,9 @@ if(lang!=='pt'&&lang!=='en')lang='pt';
 const mode=()=>kids?'k':'n';
 
 /* ---------- textos ---------- */
+/* nome do time sem presumir gênero: "do time fer", ou "do Time Azul" se o nome já começa com time */
+const isTime=n=>/^(o\s+)?time\b/i.test(n.trim());
+const doTime=n=>isTime(n)?'do '+n.trim().replace(/^o\s+/i,''):'do time '+n;
 const STR={
 pt:{
  hello:'Olá, galera',site:'Jogos para a galera',
@@ -494,10 +497,10 @@ pt:{
  np_sample:['Vulcão',['lava','erupção']],dz_sample:['Ação',['pescar']],
  new_game:'Nova partida',team1:'Nome do time 1',team2:'Nome do time 2',t0:'Time Azul',t1:'Time Amarelo',
  turn_time:'Tempo de cada vez',win_at:'Ganha quem chegar a',start:'Começar',how:'Como funciona',
- no_limit:'Sem limite',pts:n=>n+' pontos',up_next:'Agora é a vez do',swap:'Trocar a vez',
+ no_limit:'Sem limite',pts:n=>n+' pontos',up_next:n=>'Agora é a vez '+(n&&!isTime(n)?'do time':'do'),swap:'Trocar a vez',
  paused:'Pausado',resume:'Continuar',pause:'Pausar',undo:'Desfazer',time_up:'Acabou o tempo!',
- nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para o '+n,won:n=>n+' venceu a partida!',again:'Jogar de novo',
- next:n=>'Próxima: vez do '+n,got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
+ nobody:'Ninguém pontuou nesta vez.',plus1:n=>'+1 para '+doTime(n).replace(/^do /,'o '),won:n=>n+' venceu a partida!',again:'Jogar de novo',
+ next:n=>'Próxima: vez '+doTime(n),got:'Acertou!',hit_s:'+1 e passa a vez',skip:'Passar a vez sem ponto',
  np_tip:'Escolham o passador e entreguem o celular a ele. Alguém do outro time fica de olho nas infrações.',
  np_tip_k:'Escolham quem vai dar as dicas. Um adulto pode ajudar a ler a carta.',
  np_go:'Valendo! Mostrar carta',np_hit:'Acertou',np_foul:'Infração',np_foul_s:'+1 para o outro time e passa a vez',np_foul_t:'Infração!',
@@ -562,7 +565,7 @@ en:{
  np_sample:['Volcano',['lava','erupt']],dz_sample:['Action',['fish']],
  new_game:'New game',team1:'Team 1 name',team2:'Team 2 name',t0:'Blue Team',t1:'Yellow Team',
  turn_time:'Time per turn',win_at:'First to reach',start:'Start',how:'How to play',
- no_limit:'No limit',pts:n=>n+' points',up_next:'Up next',swap:'Switch turn',
+ no_limit:'No limit',pts:n=>n+' points',up_next:()=>'Up next',swap:'Switch turn',
  paused:'Paused',resume:'Resume',pause:'Pause',undo:'Undo',time_up:"Time's up!",
  nobody:'Nobody scored this turn.',plus1:n=>'+1 for '+n,won:n=>n+' wins the game!',again:'Play again',
  next:n=>'Next: '+n,got:'Got it!',hit_s:'+1 and pass the turn',skip:'Pass without a point',
@@ -716,7 +719,7 @@ function render(){
  $('#np-'+S.phase).style.display='block';
  ['#sc1','#sc2','#sc3'].forEach(s=>$(s).innerHTML=npScore());
  if(S.phase==='setup')npChips();
- if(S.phase==='ready')$('#readyTeam').textContent=S.names[S.turn];
+ if(S.phase==='ready'){$('#readyTeam').textContent=S.names[S.turn];$('#upNext').textContent=t('up_next',S.names[S.turn])}
  if(S.phase==='play'){npCard();$('#bar').style.width=(S.left/S.dur*100)+'%'}
  $('#pausedBox').classList.toggle('on',S.phase==='play'&&!!S.paused);
  $('#card').classList.toggle('blur',S.phase==='play'&&!!S.paused);
@@ -857,7 +860,7 @@ function dzRender(){
  if(D.phase==='setup')dzChips();
  if(D.phase==='ready'){
   if(!dzCats()[D.cat])dzPickCat(); // idioma ou modo mudou antes de ver a palavra
-  $('#dzWho').textContent=D.both?t('dz_special'):t('up_next');
+  $('#dzWho').textContent=D.both?t('dz_special'):t('up_next',D.names[D.turn]);
   $('#dzTeam').textContent=D.both?t('dz_all'):D.names[D.turn];
   catTag($('#dzCatR'));$('#dzModeR').textContent=t(D.act?'m_act':'m_draw');
   $('#dzTip').textContent=D.both?t('dz_tip_all'):t('dz_tip');
@@ -868,7 +871,7 @@ function dzRender(){
   $('#dzBar').style.width=(D.left/D.dur*100)+'%';
   const a=$('#dzActs');a.classList.toggle('three',D.both);
   a.innerHTML=D.both?`<button class="big ok" data-r="0"><span>${esc(D.names[0])}<small>${esc(t('dz_first'))}</small></span></button><button class="big ok" data-r="1"><span>${esc(D.names[1])}<small>${esc(t('dz_first'))}</small></span></button><button class="big none" data-r="x">${esc(t('dz_none'))}</button>`
-   :`<button class="big ok" data-r="${D.turn}"><span>${esc(t('dz_hit'))}<small>${esc(t('hit_s'))}</small></span></button><button class="big bad" data-r="x"><span>${esc(t('dz_miss'))}<small>${esc(t('dz_miss_s'))}</small></span></button>`;
+   :`<button class="big bad" data-r="x"><span>${esc(t('dz_miss'))}<small>${esc(t('dz_miss_s'))}</small></span></button><button class="big ok" data-r="${D.turn}"><span>${esc(t('dz_hit'))}<small>${esc(t('hit_s'))}</small></span></button>`;
  }
  $('#dzPaused').classList.toggle('on',D.phase==='play'&&!!D.paused);
  if(D.phase==='end'){
