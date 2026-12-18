@@ -74,8 +74,6 @@ font-family:"Lilita One",Impact,sans-serif;font-size:clamp(26px,8vw,38px);text-t
 .forb ol{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:8px}
 .forb li{background:#fff;color:#5C5852;border:1px solid var(--line);border-radius:12px;padding:7px 10px;text-align:center;
 font-family:"Lilita One",Impact,sans-serif;font-size:clamp(19px,5.6vw,25px);text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere}
-.card.blur .word,.card.blur li{color:transparent;text-shadow:0 0 14px rgba(92,88,82,.5)}
-.card.blur .word{text-shadow:0 0 14px rgba(92,88,82,.5)}
 .card.flash{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
 
@@ -160,7 +158,10 @@ width:min(100%,280px);margin:8px auto 0;padding:20px 0 26px;}
 .paper{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;min-height:150px;display:grid;place-items:center;padding:16px;
 background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:100% 28px}
 .dw{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(34px,11vw,56px);color:#5C5852;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
-.sketch.hid .dw{color:transparent;text-shadow:0 0 18px rgba(92,88,82,.45)}
+/* palavra escondida: rabiscada como no caderno */
+.sketch.hid .dw,.card.blur .word,.card.blur li{color:transparent!important;text-shadow:none!important;position:relative}
+.sketch.hid .dw::after,.card.blur .word::after,.card.blur li::after{content:'';position:absolute;inset:-2px -6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M2 9 L7 92 L15 9 L22 83 L28 9 L35 90 L42 9 L49 83 L57 14 L62 86 L67 10 L74 91 L81 13 L88 86 L96 9 L103 90 L109 15 L116 86 L123 13 L131 87 L140 12 L146 90 L154 9 L160 87 L166 12 L174 91 L181 10 L187 83 L194 18 L199 86 L207 16' fill='none' stroke='%235C5852' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.9'/%3E%3Cpath d='M2 19 L8 81 L19 15 L26 83 L36 15 L46 83 L55 21 L64 79 L74 17 L85 82 L95 19 L102 83 L112 18 L123 81 L131 18 L139 85 L148 20 L157 76 L167 18 L175 85 L183 21 L190 78 L197 17 L205 81' fill='none' stroke='%235C5852' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.75'/%3E%3Cpath d='M4 8 L10 95 L23 14 L34 89 L45 13 L58 89 L69 8 L80 91 L90 6 L103 92 L113 10 L122 90 L133 13 L145 95 L155 8 L166 86 L178 9 L187 91 L200 9 L210 95' fill='none' stroke='%235C5852' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.card.blur .word::after,.card.blur li::after{inset:6px 14%}
 .peek{margin-top:12px;color:#5C5852;background:#fff}
 .acts.three{grid-template-columns:1fr 1fr}
 .acts.three .none{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--panel);color:var(--ink)}
