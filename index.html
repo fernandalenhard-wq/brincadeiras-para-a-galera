@@ -115,6 +115,9 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 @media (prefers-reduced-motion:reduce){.party{animation:none}}
 .box h2.end-t{font-size:clamp(46px,13vw,64px);margin-bottom:8px}
 .hint.was b{color:var(--title);font-weight:800}
+.efb ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.efb li{background:#fff;color:#5C5852;border:1px solid var(--line);border-radius:12px;padding:6px 12px;text-align:center;
+font-family:"Lilita One",Impact,sans-serif;font-size:19px;text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere}
 .prim.next{min-height:76px;font-size:26px;border-radius:18px}
 .big-t{font-size:clamp(34px,10vw,48px);text-align:center}
 .center{text-align:center}
@@ -344,6 +347,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
    <p class="hint" id="eSub"></p>
    <p class="win" id="winMsg"></p>
    <p class="hint was" id="eWas"><span data-t="dz_was"></span> <b id="eWord"></b></p>
+   <div class="efb" id="eForb"><p class="hint" data-t="np_couldnt"></p><ul id="eForbL"></ul></div>
   </div>
   <button class="prim next" id="next"></button>
   <div class="row"><button class="ghost" id="eUndo" data-t="undo"></button><button class="ghost" id="reset2" data-t="new_game"></button></div>
@@ -509,7 +513,7 @@ pt:{
  np_tip:'Escolham quem vai dar as dicas e entreguem o celular a essa pessoa. Alguém do outro time fica de olho nas infrações.',
  np_tip_k:'Escolham quem vai dar as dicas. Um adulto pode ajudar a ler a carta.',
  np_go:'Valendo! Mostrar carta',np_hit:'Acertou',np_foul:'Infração',np_foul_s:'+1 para o outro time e passa a vez',np_foul_t:'Infração!',
- np_none:'Nenhuma carta nesta vez.',tag_hit:'acertou',tag_foul:'infração',
+ np_couldnt:'Não podia dizer:',np_none:'Nenhuma carta nesta vez.',tag_hit:'acertou',tag_foul:'infração',
  np_rules:`<li><b>Objetivo:</b> fazer seu time adivinhar a palavra dentro do tempo, sem dizer as dicas óbvias.</li>
 <li><b>Dinâmica:</b> dois times. A cada vez, o time escolhe quem vai dar as dicas. Essa pessoa segura o celular e dá as dicas. Alguém do time adversário fica de olho nas infrações.</li>
 <li><b>Não vale:</b> falar a palavra principal, as cinco palavras proibidas ou termos muito parecidos, fazer mímica, gestos ou sons, nem usar outro idioma. Também não dá para pular carta.</li>
@@ -577,7 +581,7 @@ en:{
  np_tip:'Pick the clue giver and hand them the phone. Someone from the other team watches for slips.',
  np_tip_k:'Pick who gives the clues. A grown-up can help read the card.',
  np_go:'Go! Show the card',np_hit:'Got it',np_foul:'Slip',np_foul_s:'+1 to the other team and pass',np_foul_t:'Slip!',
- np_none:'No card this turn.',tag_hit:'got it',tag_foul:'slip',
+ np_couldnt:"You couldn't say:",np_none:'No card this turn.',tag_hit:'got it',tag_foul:'slip',
  np_rules:`<li><b>Goal:</b> get your team to guess the word before time runs out, without using the obvious clues.</li>
 <li><b>Setup:</b> two teams. Each turn, the team picks a clue giver who holds the phone. Someone from the other team watches for slips.</li>
 <li><b>You can't:</b> say the main word, the five forbidden words or anything too close to them, act it out, gesture, make sounds, or switch languages. No skipping cards.</li>
@@ -734,7 +738,9 @@ function render(){
   $('#eParty').style.display=L&&L.t==='hit'?'':'none';
   $('#eSub').textContent=!L?t('nobody'):L.t==='hit'?t('plus1',S.names[S.turn]):t('plus1',S.names[1-S.turn]);
   $('#eUndo').style.display=L?'':'none';
-  const w=(L&&L.c||S.card||{}).w;$('#eWas').style.display=w?'':'none';$('#eWord').textContent=w||'';
+  const c=L&&L.c||S.card||{},w=c.w,f=c.f||[];$('#eWas').style.display=w?'':'none';$('#eWord').textContent=w||'';
+  // as proibidas ficam na tela para a galera comentar depois da vez
+  $('#eForb').style.display=f.length?'':'none';$('#eForbL').innerHTML=f.map(x=>`<li>${esc(x)}</li>`).join('');
   $('#winMsg').textContent=S.winner!=null?t('won',S.names[S.winner]):'';
   $('#next').textContent=S.winner!=null?t('again'):t('next',S.names[1-S.turn]);
  }
