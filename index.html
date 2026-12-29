@@ -164,7 +164,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
 .sketch.hid .dw,.card.blur .word,.card.blur li{color:transparent!important;text-shadow:none!important;position:relative}
 .sketch.hid .dw::after,.card.blur .word::after,.card.blur li::after{content:'';position:absolute;inset:-2px -6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M2 9 L7 92 L15 9 L22 83 L28 9 L35 90 L42 9 L49 83 L57 14 L62 86 L67 10 L74 91 L81 13 L88 86 L96 9 L103 90 L109 15 L116 86 L123 13 L131 87 L140 12 L146 90 L154 9 L160 87 L166 12 L174 91 L181 10 L187 83 L194 18 L199 86 L207 16' fill='none' stroke='%235C5852' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.9'/%3E%3Cpath d='M2 19 L8 81 L19 15 L26 83 L36 15 L46 83 L55 21 L64 79 L74 17 L85 82 L95 19 L102 83 L112 18 L123 81 L131 18 L139 85 L148 20 L157 76 L167 18 L175 85 L183 21 L190 78 L197 17 L205 81' fill='none' stroke='%235C5852' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.75'/%3E%3Cpath d='M4 8 L10 95 L23 14 L34 89 L45 13 L58 89 L69 8 L80 91 L90 6 L103 92 L113 10 L122 90 L133 13 L145 95 L155 8 L166 86 L178 9 L187 91 L200 9 L210 95' fill='none' stroke='%235C5852' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='0.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
 .card.blur .word::after,.card.blur li::after{inset:6px 14%}
-.peek{margin-top:12px;color:#5C5852;background:#fff}
+.peek{display:block;margin:12px auto 0;color:#5C5852;background:#fff}
 .acts.three{grid-template-columns:1fr 1fr}
 .acts.three .none{grid-column:1/-1;min-height:56px;font-size:20px;background:var(--panel);color:var(--ink)}
 /* cartões da página inicial */
@@ -331,6 +331,7 @@ background-image:linear-gradient(#cfe0f7 1px,transparent 1px);background-size:10
   <div class="card" id="card">
    <div class="head"><svg class="thumb"><use href="#up"/></svg><div class="word" id="word"></div></div>
    <div class="forb"><svg class="thumb"><use href="#down"/></svg><ol id="forb"></ol></div>
+   <button class="ghost peek" id="npHide"></button>
   </div>
   <div class="acts">
    <button class="big bad" id="foul"><span><span data-t="np_foul"></span><small data-t="np_foul_s"></small></span></button>
@@ -731,7 +732,7 @@ function render(){
  
  if(S.phase==='play'){npCard();$('#bar').style.width=(S.left/S.dur*100)+'%'}
  $('#pausedBox').classList.toggle('on',S.phase==='play'&&!!S.paused);
- $('#card').classList.toggle('blur',S.phase==='play'&&!!S.paused);
+ $('#card').classList.toggle('blur',S.phase==='play'&&(!!S.paused||!!S.hid));$('#npHide').textContent=t(S.hid?'dz_show':'dz_hide');
  if(S.phase==='end'){
   const L=S.log[S.log.length-1];
   $('#eTitle').textContent=!L?t('time_up'):L.t==='hit'?t('got'):t('np_foul_t');
@@ -757,7 +758,8 @@ function runTimer(){
 }
 function stopTimer(){clearInterval(tick);tick=null}
 $('#startGame').onclick=()=>{S.names=[$('#t0').value.trim()||t('t0'),$('#t1').value.trim()||t('t1')];S.pts=[0,0];S.turn=0;S.winner=null;S.log=[];S.left=S.dur;S.phase='ready';save();render();scrollTo(0,0)};
-$('#go').onclick=()=>{beep(660,.05,'sine');S.phase='play';S.left=S.dur;S.log=[];S.paused=false;S.card=npDraw();save();render();runTimer();keepAwake()};
+$('#go').onclick=()=>{beep(660,.05,'sine');S.phase='play';S.left=S.dur;S.log=[];S.paused=false;S.hid=false;S.card=npDraw();save();render();runTimer();keepAwake()};
+$('#npHide').onclick=()=>{S.hid=!S.hid;save();render()};
 $('#swap').onclick=()=>{S.turn=1-S.turn;save();render()};
 $('#hit').onclick=()=>{if(S.paused)return;S.pts[S.turn]++;S.log.push({c:S.card,t:'hit'});beep(990,.06,'sine');finishRound(false)};
 $('#foul').onclick=()=>{if(S.paused)return;S.pts[1-S.turn]++;S.log.push({c:S.card,t:'foul'});beep(220,.15);finishRound(false)};
